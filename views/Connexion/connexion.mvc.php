@@ -1,0 +1,9 @@
+{% extends "base.mvc.php" %}
+
+{% block title %}Connexion{% endblock %}
+ 
+{% block body %} 
+
+<h1>Connexion</h1>
+
+{% endblock %}
