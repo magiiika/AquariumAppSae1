@@ -12,7 +12,7 @@ abstract class Model
 
     protected array $errors = [];
 
-    public function validate(): bool
+    public function validate(): bool 
     {
         return true;
     }
