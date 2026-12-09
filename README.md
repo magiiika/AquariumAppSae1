@@ -21,6 +21,6 @@ Les tâches à faire:
 * Réparer les éléments dynamiques pour la base de données et le PHP 
 * Création de la BDD
 * Intégration de la maquette HTML dans le Framework
-* Vous pouvez vous occuper chacun d'une fonctionnalmité en utilisant les blocks ou les includes dans la partie templates
+* Vous pouvez vous occuper chacun d'une fonctionnalité en utilisant les blocks ou les includes dans la partie templates
 * Tester régulièrement 
 * Faire la documentation utilisateur / programmateur  (Si vous avez le temps) C'EST EN BONUS!!
