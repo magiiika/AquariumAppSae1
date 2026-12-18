@@ -9,8 +9,9 @@ use Framework\Response;
 
 class Connexion extends Controller {
 
-    public function index(): Response // Cette fonction permet de rajouter une autre URL derrière mon URL.
+    public function connexion(): Response // Cette fonction permet de rajouter une autre URL derrière mon URL.
     {
         return $this->view("Connexion/connexion.mvc.php"); 
     }
 }
+

@@ -1,17 +1,17 @@
 .title {
-    display: flex;
-    justify-content: center;
+  display: flex;
+  justify-content: center;
 }
 
 @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap");
 
 body {
-    background: linear-gradient(to right, #667eea, #764ba2);
-    font-family: "Space Grotesk", sans-serif;
+  background: linear-gradient(to right, #667eea, #764ba2);
+  font-family: "Space Grotesk", sans-serif;
 }
 
 input:focus {
-    outline: none;
+  outline: none;
 }
 
 #login-form {
@@ -27,14 +27,14 @@ input {
   width: 80%;
   margin-bottom: 20px;
   padding: 10px;
-  border: none;
+  /* border: none; */
   outline: none;
   font-family: sans-serif;
   background: transparent;
   font-size: 16px;
-  border-radius: 25px;
-  text-shadow: 1px 1px 0 #fff;
-  box-shadow: inset 2px 2px 5px #babecc, inset -5px -5px 10px #fff;
+  border-radius: 15px;
+  /* text-shadow: 1px 1px 0 #fff; */
+  /* box-shadow: inset 2px 2px 5px #babecc, inset -5px -5px 10px #fff; */
 }
 
 button {
@@ -49,4 +49,3 @@ button {
   box-shadow: -5px -5px 20px rgb(224, 217, 217), 5px 5px 20px #babecc;
   outline: none;
 }
-

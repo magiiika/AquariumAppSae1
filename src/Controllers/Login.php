@@ -19,7 +19,7 @@ class Login extends Controller
     public function index(): Response
     {
         if ($this->session->get("user")) {
-            $this->response->redirect("/");
+            $this->response->redirect("/"); // Page accueil comme c'est un slash
             return $this->response;
         }
 
