@@ -56,6 +56,6 @@ h1 {
 
 /* Grossissement de l'aquarium */
 .aquarium:hover {
-    transform: scale(1.05);  /*agrandit l'aquarium de 5 %*/
-    cursor: pointer;
+    transform: scale(1.05); /*agrandit l'aquarium de 5 %*/
+    cursor: url("public/curseur-poisson.png") 8 8, pointer;
 }
