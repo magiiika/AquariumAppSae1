@@ -1,0 +1,61 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: white;
+    color: #222;
+    min-height: 100vh;
+}
+
+h1 {
+    text-align: center;
+    font-size: 40px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-top: 120px;
+    margin-bottom: 80px;
+}
+
+.aquariums {
+    display: flex;
+    justify-content: center;
+    gap: 100px;
+    flex-wrap: wrap;
+}
+
+.aquarium {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #222;
+}
+
+.image-aquarium {
+    width: 350px;
+    height: 310px;
+    background-color: #e4f3ff;
+    border: 2px solid #333;
+    border-radius: 35px;
+}
+
+.aquarium h2 {
+    font-size: 22px;
+    font-weight: normal;
+    margin-top: 25px;
+}
+
+/* Animation fluide au survol */
+.aquarium {
+    transition: transform 0.3s ease;
+}
+
+/* Grossissement de l'aquarium */
+.aquarium:hover {
+    transform: scale(1.05);  /*agrandit l'aquarium de 5 %*/
+    cursor: pointer;
+}
