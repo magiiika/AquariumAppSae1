@@ -59,3 +59,20 @@ h1 {
     transform: scale(1.05); /*agrandit l'aquarium de 5 %*/
     cursor: url("public/curseur-poisson.png") 8 8, pointer;
 }
+
+/* Gérer les vidéos Aquariums */
+.image-aquarium {
+    width: 350px;
+    height: 310px;
+    background-color: #e4f3ff;
+    border: 2px solid #333;
+    border-radius: 35px;
+    overflow: hidden; /* Coupe les coins de la vidéo pour suivre l'arrondi */
+}
+
+.image-aquarium video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Remplit proprement les 350x310px sans déformer */
+    display: block;
+}
