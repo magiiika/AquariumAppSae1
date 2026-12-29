@@ -40,7 +40,7 @@ class User extends Model
     {
         $this->email = $email;
 
-        return $this;
+        return $this; // return pour sortir directement de la fonction
     }
 
     public function getPassword(): string
