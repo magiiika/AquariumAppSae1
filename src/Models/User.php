@@ -4,43 +4,22 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use Framework\Model;
+use Framework\Model; // Quand on parle de Model, se réfère au dossier du modèle du framework.
 
 class User extends Model
 {
     private string $email = "";
     private string $password = "";
-    private string $roles = "";
 
-    private array $rolesList = [];
-
-    public function validate(): bool
+    public function getEmail(): string // Sécurité et assurance : il faut passer par le getters pour récupérer l'adresse mail (protège aussi des erreurs)
     {
-        if (empty($this->email)) {
-            $this->addError("email", "Email is required");
-        }
-
-        if (empty($this->password)) {
-            $this->addError("password", "Password is required");
-        }
-
-        if (empty($this->role)) {
-            $this->addError("role", "Role is required");
-        }
-
-        return count($this->errors) === 0;
+        return $this->email; // $this = Renvoie tout l'objet en entier, donc User. 
     }
 
-    public function getEmail(): string
-    {
-        return $this->email;
-    }
-
-    public function setEmail(string $email): self
+    public function setEmail(string $email): self // Pour permettre à l'utilisateur de modifier son email à l'avenir via un menu dédié. 
     {
         $this->email = $email;
-
-        return $this;
+        return $this; // Les informations sont déjà modifiées et on va devoir le renvoyer dans la bdd.
     }
 
     public function getPassword(): string
@@ -51,21 +30,6 @@ class User extends Model
     public function setPassword(string $password): self
     {
         $this->password = $password;
-
-        return $this;
-    }
-
-    public function getRoles(): array
-    {
-        $this->rolesList = explode(",", $this->roles);
-        return $this->rolesList;
-    }
-
-    public function addRoles(string $role): self
-    {
-        $this->rolesList[] = $role;
-        $this->roles =implode(",", $this->rolesList);
-
         return $this;
     }
 }

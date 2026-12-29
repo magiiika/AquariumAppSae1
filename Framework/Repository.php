@@ -6,6 +6,8 @@ namespace Framework;
 
 use PDO;
 
+// Le rôle du Repository est de récupérer les informations de la bdd. 
+
 abstract class Repository
 {
 
@@ -17,7 +19,7 @@ abstract class Repository
     public function findAll(): array
     {
         $conn = $this->database->getConnection();
-        $result = $conn->query("SELECT * FROM {$this->getTable()}");
+        $result = $conn->query("SELECT * FROM {$this->getTable()}"); // On récupère tout depuis une table spécifique qui n'est pas encore ciblée (permet d'automatiser SANS réécrire à chaque fois)
         $result->setFetchMode(PDO::FETCH_CLASS, $this->associatedClass);
         return $result->fetchAll();
     }
@@ -26,7 +28,7 @@ abstract class Repository
     {
         $conn = $this->database->getConnection();
 
-        $sql = "SELECT * FROM {$this->getTable()} WHERE id=:id";
+        $sql = "SELECT * FROM {$this->getTable()} WHERE id=:id"; // Récupère l'information pour un ID spécifique, toutes les informations d'un utilisateur (email, mdp...) # de celui du Model.
 
         $stmt = $conn->prepare($sql);
         $stmt->bindValue(":id", $id, PDO::PARAM_INT);
@@ -36,7 +38,7 @@ abstract class Repository
     }
 
     // TODO: Vérifier que cela fonctionne
-    public function insert(Model $model): bool
+    public function insert(Model $model): bool // Permet d'insérer des données, par exemple lorsque l'utilisateur s'inscrit 
     {
 
         if (! $model->validate() ) {

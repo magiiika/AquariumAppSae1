@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Créer un compte</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%236366f1'/><text x='50' y='68' font-size='60' text-anchor='middle' fill='white' font-family='system-ui,sans-serif'>L</text></svg>">
+    <link rel="stylesheet" href="styles2.css">
+</head>
+<body class="auth-screen">
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <h2>Créer un compte</h2>
+                <p>Renseignez votre nom et prénom puis choisir mail et un mot de passe.</p>
+            </div>
+
+            <form class="login-form" id="loginForm" method="post" data-auth-flow="signup" novalidate>
+                <div class="form-group">
+                    <div class="input-wrapper">
+                        <input type="text" id="username" name="username" required autocomplete="username" aria-describedby="nameError" autocapitalize="none" spellcheck="false" placeholder=" ">
+                        <label for="username">Nom et prénom</label>
+                        <span class="focus-border"></span>
+                    </div>
+                    <span class="error-message" id="userError"></span>
+                </div>
+
+                <div class="form-group">
+                    <div class="input-wrapper">
+                        <input type="email" id="email" name="email" required autocomplete="username" aria-describedby="emailError" autocapitalize="none" spellcheck="false" placeholder=" ">
+                        <label for="email">Adresse mail</label>
+                        <span class="focus-border"></span>
+                    </div>
+                    <span class="error-message" id="emailError"></span>
+                </div>
+
+                <div class="form-group">
+                    <div class="input-wrapper password-wrapper">
+                        <input type="password" id="password" name="password" required autocomplete="new-password" aria-describedby="passwordHelp passwordError" placeholder=" ">
+                        <label for="password">Mot de passe</label>
+                        <button type="button" class="password-toggle" id="passwordToggle" aria-label="Show password" aria-pressed="false">
+                            <span class="eye-icon"></span>
+                        </button>
+                        <span class="focus-border"></span>
+                    </div>
+                    <span class="error-message" id="passwordError"></span>
+                </div>
+
+
+                <button type="submit" disabled class="login-btn btn">
+                    <span class="btn-text">Créer un compte</span>
+                    <span class="btn-loader"></span>
+                </button>
+            </form>
+            <nav class="auth-navigation" aria-label="Account"><a href="connexion.html">Retour connexion</a><a href="reset-password.html">Modifier le mot de passe</a></nav>
+            <div class="success-message" id="successMessage" tabindex="-1">
+                <div class="success-icon">✓</div>
+                <h3>Sign-up demo complete</h3>
+                <p>No account was created and no data was saved.</p>
+                <nav class="auth-navigation" aria-label="Next step"><a href="index.html">Back to sign in</a></nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- <script src="form-utils.js"></script>
+    <script src="script.js"></script> -->
+</body>
+</html>

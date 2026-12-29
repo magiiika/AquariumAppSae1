@@ -6,13 +6,15 @@ namespace Framework;
 
 use ReflectionObject;
 
+// Le rôle du Model ici est de récupérer le ID d'un modèle. Récupère le chiffre, l'ID en lui-même.
+
 abstract class Model
 {
     protected int $id;
 
     protected array $errors = [];
 
-    public function validate(): bool 
+    public function validate(): bool // Vérifie si la connexion est bonne
     {
         return true;
     }

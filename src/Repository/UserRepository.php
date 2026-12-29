@@ -4,26 +4,23 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
-use App\Models\User;
+use App\Models\User; // On récupère la classe (le moule) User crééé plus tôt dans le Model.
 use Framework\Repository;
-use PDO;
+use PDO; // PDO = objet pour se connecter à une bdd
 
-class UserRepository extends Repository
+class UserRepository extends Repository // On hérite du Repository du framework
 {
-     protected string $associatedClass = User::class; 
+    protected string $associatedClass = User::class; // Protected : parent et enfant peuvent se parler, donc Repository peut voir ces informations. # private où seulement l'enfant peut les voir. Cette ligne est relative au bon fonctionnement du framework.
 
-     public function authenticate(string $email, string $password): User | false
-     {
-          $conn = $this->database->getConnection();
-          $sql = "SELECT * FROM user WHERE email = :email";
-          $stmt = $conn->prepare($sql);
-          $stmt->bindParam(':email', $email);
-          $stmt->execute();
-          $stmt->setFetchMode(PDO::FETCH_CLASS, User::class);
-          $result = $stmt->fetch(PDO::FETCH_CLASS);
-          if (!$result || !password_verify($password, $result->getPassword())) {
-               return false;
-          }
-          return $result;
-     }
+    public function findByEmail(string $email): User|false // Cette fonction est propre à User et plus spécifique donc pas dans le framework général
+    {
+        $conn = $this->database->getConnection();
+
+        $stmt = $conn->prepare("SELECT * FROM user WHERE email = :email"); 
+        $stmt->bindValue(":email", $email, PDO::PARAM_STR); // Protection contre les injections SQL.
+        $stmt->execute();
+        $stmt->setFetchMode(PDO::FETCH_CLASS, User::class);
+
+        return $stmt->fetch();
+    }
 }

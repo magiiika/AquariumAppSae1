@@ -14,3 +14,6 @@ class ChoixAquarium extends Controller {
         return $this->view("choixAquarium/choixAquarium.mvc.php"); 
     }
 }
+
+// Pour accéder à la page dans le navigateur, taper l'adresse : 
+// http://aquarium_maj.test/choix-aquarium/index (Si nom majuscule, mettre tiret entre)

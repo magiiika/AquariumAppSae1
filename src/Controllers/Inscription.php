@@ -11,6 +11,6 @@ class Inscription extends Controller {
 
     public function index(): Response // Cette fonction permet de rajouter une autre URL derrière mon URL.
     {
-        return $this->view("/Inscription.mvc.php"); 
+        return $this->view("Inscription/inscription.mvc.php"); 
     }
 }
