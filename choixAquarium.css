@@ -76,3 +76,22 @@ h1 {
     object-fit: cover; /* Remplit proprement les 350x310px sans déformer */
     display: block;
 }
+
+/* Version téléphone */
+@media (max-width: 600px) {
+    h1 {
+        margin-top: 40px;
+        margin-bottom: 40px;
+    }
+
+    .aquariums {
+        gap: 40px;
+    }
+
+    .image-aquarium {
+        width: 90vw; /*l'aquarium prend 90 % de la largeur de l'écran, sans dépasser 350 px*/
+        max-width: 350px;
+        height: auto;
+        aspect-ratio: 350 / 310; /*la hauteur suit la largeur → donc l'aquarium n'est pas déformé*/
+    }
+}
