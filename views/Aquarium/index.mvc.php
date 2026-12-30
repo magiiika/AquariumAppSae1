@@ -9,7 +9,7 @@
 <h1>Bienvenue</h1>
 <section class="aquariums">
 
-    <a href="#" class="aquarium">
+    <a href="#" class="aquarium">  <!-- Ajouter les bons liens une fois les tableau de bord réaliser -->
         <div class="image-aquarium">
             <video autoplay loop muted playsinline aria-hidden="true">
                 <source src="/videos/Aquarium1_V2.mp4" type="video/mp4">
@@ -18,7 +18,7 @@
         <h2>Aquarium 1</h2>
     </a>
 
-    <a href="#" class="aquarium">
+    <a href="#" class="aquarium"> <!-- Ajouter les bons liens une fois les tableau de bord réaliser -->
         <div class="image-aquarium">
             <video autoplay loop muted playsinline aria-hidden="true">
                 <source src="/videos/Aquarium2_V3.mp4" type="video/mp4">
