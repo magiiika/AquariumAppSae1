@@ -95,3 +95,10 @@ h1 {
         aspect-ratio: 350 / 310; /*la hauteur suit la largeur → donc l'aquarium n'est pas déformé*/
     }
 }
+
+/* Navigation au clavier */
+.aquarium:focus-visible .image-aquarium /*uand un lien aquarium est sélectionné au clavier, modifie son image*/{
+    outline: 4px solid #1a5fb4; /*dessine un contour bleu foncé de 4 px */
+    outline-offset: 4px; /*laisse un petit espace entre l'image et le contour*/
+    transform: scale(1.05); /*la fait grossir un peu, comme avec la souri*/
+}
