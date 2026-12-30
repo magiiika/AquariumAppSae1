@@ -75,4 +75,35 @@ textarea {
     font-family: inherit;   /* même police que la page */
 }
 
+/* Parte de gauche */
+body {
+    display: flex;              /* menu à gauche, contenu à droite */
+    align-items: flex-start;
+    gap: 30px;
+}
+
+main { flex: 1; }
+
+.menu {
+    display: flex;
+    flex-direction: column;     /* les liens l'un sous l'autre */
+    gap: 15px;
+    width: 180px;
+    text-align: center;
+}
+
+.menu a {
+    padding: 20px 10px;
+    border: 2px solid #333;
+    color: #222;
+    text-decoration: none;
+}
+
+.menu a[aria-current="page"] {
+    background: #d0ebff;        /* page actuelle en bleu */
+}
+.menu a[aria-label="Paramètres"] { 
+    font-size: 32px; 
+}
+
 /*Lina*/
