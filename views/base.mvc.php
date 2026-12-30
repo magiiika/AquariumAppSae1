@@ -12,8 +12,18 @@
 
  <body>
 
-    {% yield body %}
-     
+     <a href="/">Accueil</a> |
+
+     <?php if (isset($_SESSION["user_email"])): ?>
+         Bonjour <?= htmlspecialchars($_SESSION["user_email"]) ?> |
+         <a href="/users/logout">Déconnexion</a>
+     <?php else: ?>
+         <a href="/users/new">Inscription</a> |
+         <a href="/users/login">Connexion</a>
+     <?php endif ?>
+
+     {% yield body %}
+
  </body>
 
  </html>

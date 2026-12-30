@@ -24,6 +24,7 @@ set_exception_handler("Framework\ErrorHandler::handleException");
 
 $dotenv = new Dotenv;
 $dotenv->load(ROOT_PATH. "/.env");
+session_start();
 
 $request = Request::createFromGlobals();
 
