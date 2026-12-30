@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="insertion.css">
+    <title>Insertion des données</title>
+</head>
+
+<body>
+    <main>
+        <h1>Insertion des données</h1>
+        <div class="haut">
+            <form class="mesures">
+                <div class="carte">
+                    <label for="ph">pH</label>
+                    <input type="number" id="ph" name="ph" min="0" max="14" step="0.1">
+                </div>
+                <div class="carte">
+                    <label for="kh">KH (°dKH)</label>
+                    <input type="number" id="kh" name="kh" min="0" step="0.1">
+                </div>
+                <div class="carte">
+                    <label for="no2">NO₂⁻ (mg/L)</label>
+                    <input type="number" id="no2" name="no2" min="0" step="0.01">
+                </div>
+                <div class="carte">
+                    <label for="no3">NO₃⁻ (mg/L)</label>
+                    <input type="number" id="no3" name="no3" min="0" step="0.1">
+                </div>
+                <button type="submit">Rentrer les données</button>
+            </form>
+
+            <form class="nourrissage">
+                <h2>Nourrissage</h2>
+
+                <label for="date">Date</label>
+                <input type="date" id="date" name="date" required>
+
+                <label>
+                    <input type="checkbox" name="nourri"> Aquarium nourri aujourd'hui ?
+                </label>
+
+                <label for="type">Type de nourriture</label>
+                <input type="text" id="type" name="type" placeholder="ex : Sara">
+
+                <label for="quantite">Quantité</label>
+                <input type="text" id="quantite" name="quantite" placeholder="ex : une CàS">
+
+                <button type="submit">Rentrer</button>
+            </form>
+        </div>
+        <form class="observation">
+            <label for="observation">Observation</label>
+            <textarea id="observation" name="observation" rows="5" required
+                placeholder="ex : Sara danio renio est mort"></textarea>
+            <button type="submit">Enregistrer</button>
+        </form>
+    </main>
+</body>
+
+</html>
+
+<!-- Lina -->
