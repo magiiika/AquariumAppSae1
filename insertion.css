@@ -111,9 +111,17 @@ main { flex: 1; }
     text-align: right;
 }
 
-.burger { display: none; }          /* caché sur ordinateur */
+.message {
+     grid-column: 1 / -1; margin: 0; 
+    }
 
-.mesures h2 { grid-column: 1 / -1; margin: 0; }   /* titre sur toute la largeur */
+.burger {
+     display: none; /* caché sur ordinateur */
+    }          
+
+.mesures h2 {
+     grid-column: 1 / -1; margin: 0; /* titre sur toute la largeur */
+     }   
 
 /* Version téléphone */
 @media (max-width: 700px) {
@@ -151,4 +159,5 @@ main { flex: 1; }
     input[type="checkbox"] { width: auto; }
     .nourrissage { width: 100%; }
 }
+
 /*Lina*/

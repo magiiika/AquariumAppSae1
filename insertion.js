@@ -14,5 +14,27 @@ burger.addEventListener("click", () => {
     burger.setAttribute("aria-expanded", ouvert);
 });
 
+document.querySelectorAll("form").forEach((formulaire) => {
+    formulaire.addEventListener("submit", (event) => {
+        event.preventDefault();   // empêche la page de se recharger et preventDefault peremt de bloquer le rechargement de la page
+
+        const message = formulaire.querySelector(".message");
+        const champs = formulaire.querySelectorAll("input[type='number']");
+
+        // pour les mesures : au moins une valeur doit être remplie
+        let vide = champs.length > 0;
+        champs.forEach((champ) => {   //forEach regarde les quatre champs de mesures un par un
+            if (champ.value !== "") vide = false; //si ce champ n'est pas vide, alors le formulaire n'est pas vide
+        });
+
+        if (vide) {
+            message.textContent = "Erreur : remplis au moins une mesure.";
+            message.style.color = "#c00000";
+        } else {
+            message.textContent = "Saisie valide (pas encore enregistrée).";
+            message.style.color = "#1b6e2c";
+        }
+    });
+});
 
 // Lina

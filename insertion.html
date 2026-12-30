@@ -41,6 +41,8 @@
                     <input type="number" id="no3" name="no3" min="0" step="0.1">
                 </div>
                 <button type="submit">Rentrer les données</button>
+                <p class="message" aria-live="polite"></p>  
+                <!-- aria-live="polite" fait lire le message par les lecteurs d'écran dès qu'il apparaît. -->
             </form>
 
             <form class="nourrissage">
@@ -60,6 +62,7 @@
                 <input type="text" id="quantite" name="quantite" placeholder="ex : une CàS">
 
                 <button type="submit">Rentrer</button>
+                <p class="message" aria-live="polite"></p>
             </form>
         </div>
         <form class="observation">
@@ -67,6 +70,7 @@
             <textarea id="observation" name="observation" rows="5" required
                 placeholder="ex : Sara danio renio est mort"></textarea>
             <button type="submit">Enregistrer</button>
+            <p class="message" aria-live="polite"></p>
         </form>
     </main>
     <script src="insertion.js"></script>
