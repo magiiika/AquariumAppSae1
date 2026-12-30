@@ -6,3 +6,21 @@ Projet SAE de BUTMMI en deuxième année DWDI (développement web, développemen
 Lien vers la maquette du site web
 <br><br>
 https://mega.nz/file/O7JliCaJ#CZ_9ZNN09FHKJdL4Jvd2irmPj3k5rbPbS09OPGKAHKw
+
+Éléments à coder nous-même (sans librairie)
+
+* Menu vertical style burger
+* Page de création de compte
+* Page de connexion 
+* Page de choix d'aquarium 
+* Tableau de bord - Accueil : Galerie 
+
+Les tâches à faire:
+
+* Maquette HTML CSS JS
+* Réparer les éléments dynamiques pour la base de données et le PHP 
+* Création de la BDD
+* Intégration de la maquette HTML dans le Framework
+* Vous pouvez vous occuper chacun d'une fonctionnalité en utilisant les blocks ou les includes dans la partie templates
+* Tester régulièrement 
+* Faire la documentation utilisateur / programmateur  (Si vous avez le temps) C'EST EN BONUS!!
