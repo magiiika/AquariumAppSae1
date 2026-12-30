@@ -1,98 +1,365 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title>Enhanced Dashboard</title>
-    <link rel="stylesheet" href="/style.css" />
-    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet"/>
-    <link rel="icon" type="image/png" sizes="32x32" href="public/bleu-solo.png">
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aquarium Dashboard - Pixel Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="/public/bleu-solo.png"
+</head>
+<body>
 
-  <!-- FONT H3 -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Merriweather+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+  <!-- TOP BAR -->
+  <header class="top-bar">
+     <div class="brand">
+      <img class="logo-brand" src="/public/logo-pixel.png" alt="Logo" class="brand-logo" />
+      <span>AQUARIUM DASHBOARD</span>
+    </div>
+    <div class="date-box" id="currentDate">Date : 09/10/26</div>
+  </header>
 
-  <!-- FONT P MONSERRAT (VOIR LE CSS)-->
+  <!-- MAIN GRID -->
+  <main class="app-grid" id="appGrid">
 
-  </head>
-
-  <body>
-    <div class="dashboard">
-      <div class="sidebar">
-        <div class="sidebar-icon active" data-tooltip="Home">
-          <i class="bx bx-home"></i>
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <div class="profile-card pixel-box" onclick="openProfileModal()" title="Profil & Inscription">
+        <div class="avatar-circle">
+          <svg width="64" height="64" viewBox="0 0 16 16" shape-rendering="crispEdges">
+            <rect x="8" y="3" width="5" height="5" fill="#36a9e1"/>
+            <rect x="7" y="5" width="7" height="5" fill="#36a9e1"/>
+            <rect x="3" y="5" width="4" height="5" fill="#1b7fa8"/>
+            <rect x="1" y="3" width="2" height="4" fill="#1b7fa8"/>
+            <rect x="1" y="8" width="2" height="4" fill="#1b7fa8"/>
+            <rect x="11" y="6" width="1" height="1" fill="#1b1b1b"/>
+            <rect x="5" y="4" width="4" height="1" fill="#f9ad6b"/>
+          </svg>
         </div>
-        <div class="sidebar-icon" data-tooltip="Dashboard">
-          <i class="bx bx-grid-alt"></i>
-        </div>
-        <div class="sidebar-icon" data-tooltip="Projects">
-          <i class="bx bx-briefcase"></i>
-        </div>
-        <div class="sidebar-icon" data-tooltip="Settings">
-          <i class="bx bx-cog"></i>
-        </div>
-        <div class="sidebar-icon" data-tooltip="Help">
-          <i class="bx bx-help-circle"></i>
-        </div>
-        <div class="sidebar-icon" data-tooltip="Logout">
-          <i class="bx bx-log-in-circle"></i>
-        </div>
+        <div style="font-size: 16px; font-weight: bold;" id="profileDisplayName">utilisateur</div>
+        <div style="font-size: 13px; color: var(--muted);">Mode profil / Inscription</div>
       </div>
 
-      <div class="main-content">
-        <div class="header">
-          <img src="/public/logo-final.png" alt="Logotype Aqua">
-          <div class="search-bar">
-            <span>🔍</span>
-            <input type="text" placeholder="Search" />
+      <button class="aquarium-selector" onclick="cycleAquarium()">
+        <span id="aquariumName">Aquarium 1</span>
+        <span>▸</span>
+      </button>
+
+      <button class="pixel-btn nav-btn" onclick="scrollToDataInput()">
+        <span class="pixel-icon icon-pen"></span> Insertion des données
+      </button>
+
+      <button class="pixel-btn nav-btn active">
+        <span class="pixel-icon icon-chart"></span> Tableau de bord
+      </button>
+
+      <button class="pixel-btn nav-btn" onclick="toggleTodoGroup()">
+        <span class="pixel-icon icon-list"></span> Suivi et organisation
+      </button>
+
+      <button class="pixel-btn nav-btn" onclick="openSettingsModal()">
+        <span class="pixel-icon icon-gear"></span> Paramètres système
+      </button>
+    </aside>
+
+    <!-- CENTER DASHBOARD -->
+    <section class="center-col">
+      <div class="pixel-box" style="padding: 16px;">
+        <div class="dashboard-header">
+          <h1 class="dashboard-title">TABLEAU DE BORD</h1>
+          <span style="font-size: 16px; color: var(--muted);" id="modeHint">Cliquez sur les points de la courbe</span>
+        </div>
+
+        <!-- MODE SWITCH BAR -->
+        <div class="mode-bar">
+          <div class="metric-tabs" id="metricTabs">
+            <button class="metric-tab active" data-metric="pH" onclick="switchMetric('pH', this)">pH</button>
+            <button class="metric-tab" data-metric="O2" onclick="switchMetric('O2', this)">O2</button>
+            <button class="metric-tab" data-metric="°C" onclick="switchMetric('°C', this)">°C</button>
+            <button class="metric-tab" data-metric="NO3" onclick="switchMetric('NO3', this)">NO3</button>
+            <button class="metric-tab" data-metric="NO2" onclick="switchMetric('NO2', this)">NO2</button>
+          </div>
+
+          <button class="pixel-btn" id="toggleModeBtn" onclick="toggleViewMode()">
+            Mode chiffré
+          </button>
+        </div>
+
+        <!-- DASHBOARD MAIN CONTENT -->
+        <div class="dashboard-main-grid">
+
+          <!-- LEFT / MAIN VIEW: EITHER GRAPH OR NUMERIC -->
+          <div class="view-panel pixel-box" id="mainViewPanel">
+            <div class="panel-title">
+              <span id="chartPanelTitle">Données de l'aquarium 1</span>
+              <span id="activeUserBadge">Session: Étudiant</span>
+            </div>
+
+            <!-- GRAPH VIEW (COMPACT, CENTERED) -->
+            <div id="graphView" class="view-section">
+              <div class="chart-wrapper">
+                <canvas id="phCanvas" width="560" height="250"></canvas>
+              </div>
+
+              <div class="chart-legend">
+                <div class="legend-item">
+                  <span class="legend-swatch" style="background: #36a9e1;"></span>
+                  <span>Courbe bleue = Données actives (étudiant)</span>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-swatch" style="background: #f9ad6b;"></span>
+                  <span>Courbe orange = Moyenne générale</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- NUMERIC VIEW (COMPACT, CENTERED) -->
+            <div id="numericView" class="view-section hidden">
+              <div class="numeric-layout">
+                <div class="numeric-main-box">
+                  <div class="numeric-header">
+                    <span class="numeric-metric-title" id="phWindowTitle">pH</span>
+                    <span class="numeric-subtitle">Données chiffrées</span>
+                  </div>
+
+                  <div class="ph-main-box">
+                    <div class="ph-label">actuel :</div>
+                    <div class="ph-big-value" id="currentPhValue">7,2</div>
+
+                    <div class="gauge-container">
+                      <div class="gauge-pointer" id="gaugePointer" style="left: 68%;">Vous êtes ici ▾</div>
+                      <div class="gauge-bar">
+                        <div class="gauge-seg-low"></div>
+                        <div class="gauge-seg-mid"></div>
+                        <div class="gauge-seg-high"></div>
+                      </div>
+                      <div class="gauge-marker" id="gaugeMarker" style="left: 68%;"></div>
+                    </div>
+                  </div>
+
+                  <div class="ph-sub-boxes">
+                    <div class="ph-sub-box">
+                      <div class="ph-sub-title">précédent :</div>
+                      <div class="ph-sub-val" id="prevPhValue">7</div>
+                    </div>
+                    <div class="ph-sub-box">
+                      <div class="ph-sub-title">norme :</div>
+                      <div class="ph-sub-val" id="normPhValue">7.2</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- User / Point Switcher -->
+                <div class="user-switcher">
+                  <button class="pixel-btn" style="padding: 4px 8px;" onclick="cycleSelectedPoint(-1)">◀</button>
+                  <div class="switch-avatar active" title="Courbe active (Étudiant)" onclick="selectCurve('active')">
+                    <svg width="28" height="28" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                      <rect x="3" y="9" width="3" height="3" fill="#36a9e1"/>
+                      <rect x="6" y="6" width="3" height="3" fill="#36a9e1"/>
+                      <rect x="9" y="7" width="3" height="3" fill="#36a9e1"/>
+                      <rect x="12" y="4" width="2" height="3" fill="#36a9e1"/>
+                    </svg>
+                  </div>
+                  <div class="switch-avatar" title="Moyenne générale (Orange)" onclick="selectCurve('average')">
+                    <svg width="28" height="28" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                      <circle cx="8" cy="8" r="5" fill="#f9ad6b"/>
+                      <rect x="7" y="6" width="2" height="2" fill="#1b1b1b"/>
+                    </svg>
+                  </div>
+                  <div class="switch-avatar" title="Profil Binôme" onclick="cycleUserProfile()">
+                    <svg width="28" height="28" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                      <rect x="4" y="5" width="8" height="6" fill="#d2f2ff"/>
+                      <rect x="6" y="7" width="1" height="1" fill="#1b1b1b"/>
+                      <rect x="9" y="7" width="1" height="1" fill="#1b1b1b"/>
+                    </svg>
+                  </div>
+                  <button class="pixel-btn" style="padding: 4px 8px;" onclick="cycleSelectedPoint(1)">▶</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT SUB-COLUMN: HISTORY + ALERT + EMPTY GALLERY -->
+          <div class="center-sub-col">
+            <div class="history-panel pixel-box">
+              <div class="panel-title">
+                <span>Historique</span>
+                <span class="pixel-icon icon-bolt"></span>
+              </div>
+              <div id="historyList">
+                <div class="history-item" onclick="openHistoryMenu()">
+                  <div class="history-icon">U1</div>
+                  <div>Vous utilisateur : changement + date + heure</div>
+                </div>
+                <div class="history-item" onclick="openHistoryMenu()">
+                  <div class="history-icon" style="background:#f9ad6b;">U2</div>
+                  <div>Vous utilisateur : changement + date + heure</div>
+                </div>
+                <div class="history-item" onclick="openHistoryMenu()">
+                  <div class="history-icon" style="background:#d2f2ff;">U3</div>
+                  <div>Vous utilisateur : changement + date + heure</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Alerte Aquarium -->
+            <div class="alert-panel pixel-box" id="alertPanel">
+              <div class="panel-title">
+                <span>Alerte aquarium</span>
+                <span class="pixel-icon icon-warn"></span>
+              </div>
+              <svg id="fishSvg" width="96" height="54" viewBox="0 0 16 9" shape-rendering="crispEdges" style="margin: 0 auto; display: block;">
+                <rect x="2" y="3" width="9" height="4" fill="#2b9348"/>
+                <rect x="3" y="2" width="7" height="6" fill="#2b9348"/>
+                <rect x="10" y="1" width="2" height="2" fill="#2b9348"/>
+                <rect x="10" y="6" width="2" height="2" fill="#2b9348"/>
+                <rect x="11" y="4" width="4" height="3" fill="#2b9348"/>
+                <rect x="4" y="4" width="1" height="1" fill="#ffffff"/>
+                <rect x="2" y="4" width="1" height="2" fill="#ffffff"/>
+              </svg>
+              <div class="alert-status" id="alertStatusText">STATUT : POISSON STRESSÉ</div>
+              <div style="font-size: 14px; color: var(--muted); margin-top: 6px;" id="alertReasonText">
+                Selon la dernière valeur du graphique
+              </div>
+            </div>
+
+            <!-- Galerie (EMPTY — READY FOR HTML5 ANIMATION) -->
+            <div class="gallery-panel pixel-box">
+              <div class="panel-title">
+                <span>Galerie</span>
+                <span class="pixel-icon icon-search"></span>
+              </div>
+              <div class="gallery-stage" id="galleryStage">
+                <!-- Insert HTML5 animation canvas / SVG here later -->
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="stats">
-          <div class="stat-card">
-            <h3>Total Income</h3>
-            <div class="stat-value">
-              $1200
-              <span>+45%</span>
+        <!-- TO-DO LIST -->
+        <div class="todo-panel pixel-box" style="margin-top: 14px;" id="todoSection">
+          <div class="panel-title">
+            <span>TO DO : Suivi & organisation</span>
+            <span class="pixel-icon icon-pin"></span>
+          </div>
+          <div class="todo-list" id="todoList">
+            <div class="todo-item" onclick="toggleTodo(this)">
+              <div class="todo-checkbox"></div>
+              <span><strong>Tâche 1 :</strong> Vérifier le filtre et la pompe à oxygène</span>
+              <span class="todo-meta">Étudiant 1 • 09/10 14:00</span>
+            </div>
+            <div class="todo-item" onclick="toggleTodo(this)">
+              <div class="todo-checkbox"></div>
+              <span><strong>Tâche 2 :</strong> Nettoyer les vitres & mesurer le pH</span>
+              <span class="todo-meta">Étudiant 2 • 09/10 15:30</span>
+            </div>
+            <div class="todo-item" onclick="toggleTodo(this)">
+              <div class="todo-checkbox"></div>
+              <span><strong>Tâche 3 :</strong> Nourrir les poissons (ration matin)</span>
+              <span class="todo-meta">Binôme • 10/10 08:00</span>
             </div>
           </div>
-          <div class="stat-card">
-            <h3>Total Expense</h3>
-            <div class="stat-value">
-              4.500K
-              <span>+45%</span>
-            </div>
-          </div>
-          <div class="stat-card">
-            <h3>Total Bonus</h3>
-            <div class="stat-value">
-              6.100k
-              <span>+45%</span>
-            </div>
+
+          <div class="todo-add-bar">
+            <input type="text" id="newTodoInput" class="form-input" placeholder="Ajouter une tâche..." />
+            <button class="pixel-btn" onclick="addTodoItem()">Ajouter tâche</button>
           </div>
         </div>
 
-        <div class="chart-container">
-          <canvas id="mainChart"></canvas>
-        </div>
-        
-
-        <div class="bottom-cards">
-          <div class="card">
-            <div class="card-header">
-              <h3>Order Statistics</h3>
-              <div class="more-button">⋮</div>
-            </div>
-            <canvas id="orderChart"></canvas>
+        <!-- Data Entry Bar -->
+        <div class="pixel-box" id="dataInputBox" style="margin-top: 14px; padding: 12px;">
+          <div class="panel-title" style="margin: -12px -12px 10px -12px;">
+            <span>Insertion des données étudiant (Ajouter un point sur la courbe)</span>
           </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+            <label>Valeur <span id="inputMetricLabel">pH</span> :</label>
+            <input type="number" step="0.1" id="newMetricValue" class="form-input" style="width: 90px;" value="7.4" />
+            <button class="pixel-btn" onclick="addNewDataPoint()">Ajouter sur la courbe</button>
+            <span style="font-size: 15px; color: var(--muted);">(Met à jour la courbe bleue, le panneau chiffré, l'historique et l'alerte poisson)</span>
+          </div>
+        </div>
 
-          
-      <div class="right-sidebar">
-        <img src="/public/logo-bleu-clair.png" alt="Image d'alerte">
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SETTINGS MODAL -->
+  <div class="modal-overlay" id="settingsModal">
+    <div class="modal-box pixel-box">
+      <div class="panel-title">
+        <span>Paramètres système</span>
+        <span style="cursor:pointer;" onclick="closeSettingsModal()">✕</span>
+      </div>
+      <div class="modal-content">
+        <div class="setting-row">
+          <span>Compte & Inscription (Profil)</span>
+          <button class="pixel-btn" style="padding: 3px 8px; font-size: 16px;" onclick="closeSettingsModal(); openProfileModal();">▸</button>
+        </div>
+        <div class="setting-row">
+          <span>Mode nuit</span>
+          <div class="pixel-switch" id="darkModeSwitch" onclick="toggleDarkMode()"></div>
+        </div>
+        <div class="setting-row">
+          <span>Conditions d'utilisateur</span>
+          <span style="font-size: 16px; color: var(--muted);">Usage scolaire</span>
+        </div>
+        <div class="setting-row">
+          <span>Droits d'auteur</span>
+          <span style="font-size: 16px; color: var(--muted);">Binôme / Planning</span>
+        </div>
+        <button class="pixel-btn" onclick="closeSettingsModal()" style="justify-content: center; margin-top: 4px;">
+          Fermer
+        </button>
       </div>
     </div>
+  </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="script.js"></script>
-  </body>
+  <!-- PROFILE MODAL -->
+  <div class="modal-overlay" id="profileModal">
+    <div class="modal-box pixel-box">
+      <div class="panel-title">
+        <span>Changement de profil / Inscription</span>
+        <span style="cursor:pointer;" onclick="closeProfileModal()">✕</span>
+      </div>
+      <div class="modal-content">
+        <div class="form-group">
+          <label>Nom d'utilisateur étudiant :</label>
+          <input type="text" id="studentNameInput" class="form-input" value="Étudiant 1" />
+        </div>
+        <div class="form-group">
+          <label>Nom de l'aquarium :</label>
+          <input type="text" id="aquariumNameInput" class="form-input" value="Aquarium 1" />
+        </div>
+        <div class="form-group">
+          <label>Norme pH cible :</label>
+          <input type="number" step="0.1" id="normPhInput" class="form-input" value="7.2" />
+        </div>
+        <button class="pixel-btn" onclick="saveProfile()" style="justify-content: center;">
+          Enregistrer le profil
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POINT DETAIL MODAL -->
+  <div class="modal-overlay" id="pointModal">
+    <div class="modal-box pixel-box">
+      <div class="panel-title">
+        <span>Détail du point sélectionné</span>
+        <span style="cursor:pointer;" onclick="closePointModal()">✕</span>
+      </div>
+      <div class="modal-content">
+        <div id="pointModalInfo" style="font-size: 20px; line-height: 1.5;"></div>
+        <button class="pixel-btn" onclick="closePointModal()" style="justify-content: center;">
+          Fermer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
 </html>
