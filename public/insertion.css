@@ -160,4 +160,24 @@ main { flex: 1; }
     .nourrissage { width: 100%; }
 }
 
+
+/* Corrections des styles de water.css */
+:root { color-scheme: light; }      /* calendrier et cases en clair */
+
+body {
+    max-width: none;                /* toute la largeur de l'écran */
+    margin: 0;
+    background: white;
+    color: #222;
+}
+
+h1, h2, label { color: #222; }
+
+input, textarea {
+    background: white;
+    color: #222;
+}
+
+button { color: #222; }
+
 /*Lina*/
