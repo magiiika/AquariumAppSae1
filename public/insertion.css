@@ -180,4 +180,11 @@ input, textarea {
 
 button { color: #222; }
 
+/* Utiliser toute la largeur */
+.mesures,
+.observation,
+.date-jour {
+    max-width: none;
+}
+
 /*Lina*/
