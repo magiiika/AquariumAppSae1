@@ -1,0 +1,163 @@
+* { box-sizing: border-box; }
+
+body {
+    font-family: Arial, sans-serif;
+    color: #222;
+    padding: 20px;
+}
+
+.mesures {
+    display: grid;
+    grid-template-columns: 1fr 1fr;  /* 2 colonnes égales */
+    gap: 20px;
+    max-width: 600px;
+}
+
+.carte {
+    display: flex;
+    flex-direction: column;          /* nom au-dessus du champ */
+    gap: 10px;
+    padding: 20px;
+    border: 2px solid #333;
+    text-align: center;
+}
+
+input {
+    padding: 12px;
+    border: 2px solid #333;
+    border-radius: 12px;
+}
+
+button {
+    grid-column: 1 / -1;             /* prend toute la largeur */
+    padding: 12px;
+    background: #b2f2bb;
+    border: 2px solid #333;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.haut {
+    display: flex;          /* les deux blocs côte à côte */
+    flex-wrap: wrap;        /* l'un sous l'autre si l'écran est petit */
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.mesures { flex: 1; min-width: 280px; }
+
+.nourrissage {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 280px;
+    padding: 20px;
+    border: 2px solid #333;
+}
+
+.nourrissage h2 { margin: 0; }
+
+
+.observation {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 900px;       /* 600 (mesures) + 20 (espace) + 280 (nourrissage) */
+    margin-top: 20px;
+    padding: 20px;
+    border: 2px solid #333;
+}
+
+textarea {
+    padding: 12px;
+    border: 2px solid #333;
+    border-radius: 12px;
+    font-family: inherit;   /* même police que la page */
+}
+
+/* Parte de gauche */
+body {
+    display: flex;              /* menu à gauche, contenu à droite */
+    align-items: flex-start;
+    gap: 30px;
+}
+
+main { flex: 1; }
+
+.menu {
+    display: flex;
+    flex-direction: column;     /* les liens l'un sous l'autre */
+    gap: 15px;
+    width: 180px;
+    text-align: center;
+}
+
+.menu a {
+    padding: 20px 10px;
+    border: 2px solid #333;
+    color: #222;
+    text-decoration: none;
+}
+
+.menu a[aria-current="page"] {
+    background: #d0ebff;        /* page actuelle en bleu */
+}
+.menu a[aria-label="Paramètres"] { 
+    font-size: 32px; 
+}
+
+.date-jour {
+    max-width: 900px;       /* même largeur que les blocs */
+    text-align: right;
+}
+
+.message {
+     grid-column: 1 / -1; margin: 0; 
+    }
+
+.burger {
+     display: none; /* caché sur ordinateur */
+    }          
+
+.mesures h2 {
+     grid-column: 1 / -1; margin: 0; /* titre sur toute la largeur */
+     }   
+
+/* Version téléphone */
+@media (max-width: 700px) {
+    body {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        margin: 0;
+        padding: 15px;
+    }
+
+    .burger {
+        display: block;
+        align-self: flex-start;
+        padding: 6px 14px;
+        font-size: 24px;
+        background: white;
+    }
+
+    .menu { display: none; width: 100%; gap: 8px; }
+    .menu.ouvert { display: flex; }
+    .menu a { padding: 12px; }
+
+    h1 { font-size: 24px; margin: 10px 0; }
+    .date-jour { text-align: left; margin-top: 0; }
+
+    .haut { flex-direction: column; align-items: stretch; }
+    .mesures {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);  /* ne déborde plus */
+        gap: 10px;
+        min-width: 0;
+    }
+    .carte { padding: 10px; }
+    input, textarea { width: 100%; }
+    input[type="checkbox"] { width: auto; }
+    .nourrissage { width: 100%; }
+}
+
+/*Lina*/

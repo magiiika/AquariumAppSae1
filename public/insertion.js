@@ -1,0 +1,40 @@
+const zoneDate = document.querySelector(".date-jour");
+ const aujourdhui = new Date(); // new Date() récupère la date et l'heure de l'ordinateur
+
+zoneDate.textContent = "Date : " + aujourdhui.toLocaleDateString("fr-FR"); 
+// toLocaleDateString("fr-FR") l'écrit en fr : jour/mois/année
+// textContent met ce texte dans le paragraphe
+
+// Menu hanburger
+const burger = document.querySelector(".burger");
+const menu = document.querySelector(".menu");
+
+burger.addEventListener("click", () => {
+    const ouvert = menu.classList.toggle("ouvert");
+    burger.setAttribute("aria-expanded", ouvert);
+});
+
+document.querySelectorAll("form").forEach((formulaire) => {
+    formulaire.addEventListener("submit", (event) => {
+        event.preventDefault();   // empêche la page de se recharger et preventDefault peremt de bloquer le rechargement de la page
+
+        const message = formulaire.querySelector(".message");
+        const champs = formulaire.querySelectorAll("input[type='number']");
+
+        // pour les mesures : au moins une valeur doit être remplie
+        let vide = champs.length > 0;
+        champs.forEach((champ) => {   //forEach regarde les quatre champs de mesures un par un
+            if (champ.value !== "") vide = false; //si ce champ n'est pas vide, alors le formulaire n'est pas vide
+        });
+
+        if (vide) {
+            message.textContent = "Erreur : remplis au moins une mesure.";
+            message.style.color = "#c00000";
+        } else {
+            message.textContent = "Saisie valide (pas encore enregistrée).";
+            message.style.color = "#1b6e2c";
+        }
+    });
+});
+
+// Lina
