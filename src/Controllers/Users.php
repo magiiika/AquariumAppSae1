@@ -27,55 +27,42 @@ class Users extends Controller
     {
         return $this->view("Users/new.mvc.php", [
             "user" => new User(), // C'est ce user qui est utilisé par le user.email dans l'inscription
+            "errors" => [],
         ]);
     }
 
-    public function create(): Response // Cette fonction permet de créer un nouvel utilisateur lorsque l'on a cliqué sur s'inscrire
+    public function create(): Response // Cette fonction permet de créer un nouvel utilisateur lorsque l'on a cliqué sur s'inscrire : vérifie la longueur du mdp, doublon, et créer un utilisateur si ok
     {
         $email = $this->request->post["email"] ?? ""; // On récupère ce qui a été tapé dans le champ, si c'est vide on met rien (évite d'afficher une erreur undefined)
         $password = $this->request->post["password"] ?? "";
+        $errors = [];
 
-        $user = new User(); // pour la sécurité
-        $user->setEmail($email) // les set servirons à vérifier ensuite s'il n'y a pase eu d'injection SQL (pas possible de créer un utilisateur dans tous les cas car pas de constructeur dans le user model, et permettra aussi à l'utilisateur de modifier plus tard son email
-            ->setPassword(password_hash($password, PASSWORD_DEFAULT));
-
-        $this->repository->insert($user); // On demande au repository d'ajouter le nouvel utilisateur dans la bdd
-
-        return $this->redirect("/users/index"); // On renvoie l'utilisateur sur cette page /users/index pour avoir une visibilité directe sur la bdd
-    }
-
-    public function login(): Response // Cette fonction envoie juste sur la vue 
-    {
-        return $this->view("Users/login.mvc.php", [
-            "error" => "",
-        ]);
-    }
-
-    public function authenticate(): Response // Cette fonction permet de s'authentifier
-    {
-        $email = trim($this->request->post["email"] ?? ""); // trim enlève les espaces avant et après l'email (nettoie)
-        $password = $this->request->post["password"] ?? "";
-
-        $user = $this->repository->findByEmail($email); // Va chercher si un utilisateur existe avec findByEmail (s'il ne trouve rien, user sera faux)
-
-        if ($user && password_verify($password, $user->getPassword())) { // Si user existe. On vérifie qu'on a utilisé le bon mdp avec password_verify (qui est propre à PHP) avec le déhashage. 
-            session_regenerate_id(true);
-            $_SESSION["user_id"] = $user->getId(); // Si la personne arrive à se connecter, on le stock dans la session
-            $_SESSION["user_email"] = $user->getEmail();
-
-            return $this->redirect("/");
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) { // Si ça n'est pas un email, alors $errors est relié aux emails (on génère le message d'erreur)
+        $errors["email"] = "L'email n'est pas valide";
         }
 
-        return $this->view("Users/login.mvc.php", [ // On retourne à la vue users/login avec un message d'erreur
-            "error" => "Email ou mot de passe incorrect",
+        if (strlen($password) < 8) { // Si la longueur des caractères est inférieure à 8, on renvoie l'erreur indiquant que le mdp doit faire au moins 8 caractères
+        $errors["password"] = "Le mot de passe doit faire au moins 8 caractères";
+        }
+
+        if (empty($errors["email"]) && $this->repository->findByEmail($email)) { // On vérifie s'il y a une erreur dans le mail, et s'il y en a une, c'est que le mail n'est pas valide puis on utilise findByEmail pour vérifier si l'email n'est pas déjà utilisé (INSCRIPTION)
+        $errors["email"] = "Cet email est déjà utilisé";
+        }
+
+        $user = new User(); // pour la sécurité
+        $user->setEmail($email); // les set servirons à vérifier ensuite s'il n'y a pase eu d'injection SQL (pas possible de créer un utilisateur dans tous les cas car pas de constructeur dans le user model, et permettra aussi à l'utilisateur de modifier plus tard son email
+        
+        if (!empty($errors)) { // Si erreur n'est pas vide, donc s'il y a des erreurs, on renvoie au new.mvc et donc on réaffiche la même page en affichant l'erreur pour que l'utilisateur le sache et en renvoyant $user pour que le mail soit prérempli 
+        return $this->view("Users/new.mvc.php", [
+            "user" => $user,
+            "errors" => $errors,
         ]);
-    }
+        }
+        
+        $user->setPassword(password_hash($password, PASSWORD_DEFAULT)) // Hashage du mot de passe
+         ->addRoles("user");
+        $this->repository->insert($user); // On demande au repository d'ajouter le nouvel utilisateur dans la bdd
 
-    public function logout(): Response
-    {
-        $_SESSION = [];
-        session_destroy();
-
-        return $this->redirect("/");
-    }
+        return $this->redirect("/login"); // L'utilisateur est renvoyé sur la page login
+        }
 }

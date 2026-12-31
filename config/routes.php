@@ -1,7 +1,7 @@
 <?php
 
 $router = new Framework\Router();
-$router->add("/users/index", ["controller" => "users", "action" => "index", "middleware" => "auth"]);
+$router->add("/users/index", ["controller" => "users", "action" => "index", "middleware" => "login"]);
 $router->add("/login", ["controller" => "login", "action" => "index"]);
 $router->add("/login/check", ["controller" => "login", "action" => "check", "method"=>"post"]);
 $router->add("/{controller}/{id:\d+}/destroy", ["action" => "destroy", "method"=>"post"]); //, "middleware" => "login"]);

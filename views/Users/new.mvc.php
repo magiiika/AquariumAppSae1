@@ -4,18 +4,45 @@
 
 {% block body %}
 
-<h1>Inscription</h1>
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-header">
+            <h2>Créer un compte</h2>
+            <p>Choisissez une adresse mail et un mot de passe.</p>
+        </div>
 
-<form method="post" action="/users/create"> <!-- Le formulaire en méthode POST renvoie sur la page /users/create lorsque l'on clique sur s'inscrire. Le routeur a déjà créé automatiquement avec framework la route users/create. La fonction create est ensuite exécutée et récupère tout
+        <form class="login-form" method="post" action="/users/create">
+            <div class="form-group">
+                <div class="input-wrapper">
+                    <input type="email" id="email" name="email" value="{{ user.email }}" required autocomplete="username" placeholder=" ">
+                    <label for="email">Adresse mail</label>
+                    <span class="focus-border"></span>
+                </div>
+                {% if errors.email %}
+                    <span class="error-message show">{{ errors.email }}</span>
+                {% endif %}
+            </div>
 
-    <label for="email">Email</label>
-    <input type="email" id="email" name="email" value="{{ user.email }}"> <!-- Le value retient le mail si l'utilisateur a mal tapé son mdp -->
+            <div class="form-group">
+                <div class="input-wrapper password-wrapper">
+                    <input type="password" id="password" name="password" required autocomplete="new-password" placeholder=" ">
+                    <label for="password">Mot de passe</label>
+                    <span class="focus-border"></span>
+                </div>
+                {% if errors.password %}
+                    <span class="error-message show">{{ errors.password }}</span>
+                {% endif %}
+            </div>
 
-    <label for="password">Mot de passe</label>
-    <input type="password" id="password" name="password">
-
-    <button>S'inscrire</button>
-
-</form>
+            <button type="submit" class="login-btn btn">
+                <span class="btn-text">Créer un compte</span>
+            </button>
+        </form>
+        <hr>
+        <div class="signup-link">
+            <p>Déjà un compte ? <a href="/login">Se connecter</a></p>
+        </div>
+    </div>
+</div>
 
 {% endblock %}

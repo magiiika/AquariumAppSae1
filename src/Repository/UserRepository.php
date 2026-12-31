@@ -23,4 +23,16 @@ class UserRepository extends Repository // On hérite du Repository du framework
 
         return $stmt->fetch();
     }
+
+    public function authenticate(string $email, string $password): User|false // Vérifie l'email et le mot de passe
+    {
+        $user = $this->findByEmail($email);
+
+        if (!$user || !password_verify($password, $user->getPassword())) {
+            return false;
+        }
+
+        return $user;
+    }
 }
+

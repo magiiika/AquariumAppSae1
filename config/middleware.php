@@ -5,5 +5,4 @@ return [
     "trim" => \App\Middleware\ChangeRequestExample::class,
     "deny" => \App\Middleware\RedirectExemple::class,
     "login" => \App\Middleware\LoginMiddleware::class,
-    "auth" => \App\Middleware\AuthMiddleware::class,
 ];  
