@@ -8,7 +8,21 @@
 
 <button type="button" class="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
 <nav class="menu" aria-label="Menu principal">
-    <p>Utilisateur</p>
+    <div class="profil">
+        <button type="button" class="pp">
+            <img src="/danio-renio.png" alt="Changer ma photo de profil">
+        </button>
+
+        <div class="choix-pp">
+            <button type="button" data-image="/danio-renio.png"><img src="/danio-renio.png" alt="Danio renio"></button>
+            <button type="button" data-image="/danio-galaxy.png"><img src="/danio-galaxy.png" alt="Danio galaxy"></button>
+            <button type="button" data-image="/barbue-cerise.png"><img src="/barbue-cerise.png" alt="Barbu cerise"></button>
+            <button type="button" data-image="/5crevette-amano.png"><img src="/5crevette-amano.png" alt="Crevette Amano"></button>
+            <button type="button" data-image="/naritina.png"><img src="/naritina.png" alt="Escargot Neritina"></button>
+        </div>
+
+        <span>Utilisateur</span>
+    </div>
     <button type="button" class="choix-aquarium" aria-expanded="false">Aquarium 1 ▾</button>
     <div class="liste-aquariums">
         <button type="button" data-nom="Aquarium 1">Aquarium 1</button>

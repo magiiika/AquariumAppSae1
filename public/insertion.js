@@ -72,4 +72,28 @@ reglages.addEventListener("click", () => {
     reglages.setAttribute("aria-pressed", sombre);
     localStorage.setItem("mode", sombre ? "sombre" : "clair");
 });
+
+
+
+// Photo de profil (choix) 
+const pp = document.querySelector(".pp img");
+const choixPp = document.querySelector(".choix-pp");
+
+// au chargement, on reprend la photo enregistrée
+pp.src = localStorage.getItem("pp") || "/danio-renio.png";
+
+// clic sur la photo : ouvrir ou fermer les choix
+document.querySelector(".pp").addEventListener("click", () => {
+    choixPp.classList.toggle("ouvert");
+});
+
+// clic sur un choix : changer la photo et l'enregistrer
+choixPp.querySelectorAll("button").forEach((bouton) => {
+    bouton.addEventListener("click", () => {
+        pp.src = bouton.dataset.image;
+        localStorage.setItem("pp", bouton.dataset.image);
+        choixPp.classList.remove("ouvert");
+    });
+});
+
 // Lina
