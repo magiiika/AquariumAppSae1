@@ -21,28 +21,88 @@ const metricsConfig = {
   NO2: { norm: 0.2, min: 0.0, max: 2.0, unit: 'mg/L', prev: 0.1, goodMin: 0.0, goodMax: 0.3, warnMin: 0.0, warnMax: 0.8 }
 };
 
-const chartData = {
-  pH: {
-    active:  [6.2, 6.8, 6.5, 7.1, 7.2, 7.5, 7.2],
-    average: [6.0, 6.4, 6.2, 6.7, 6.9, 7.1, 7.0]
+// Per-aquarium datasets (customize the values for Aquarium 2 as needed)
+const aquariumDatasets = {
+  1: {
+    name: 'Aquarium 1',
+    chartData: {
+      pH: {
+        active:  [6.2, 6.8, 6.5, 7.1, 7.2, 7.5, 7.2],
+        average: [6.0, 6.4, 6.2, 6.7, 6.9, 7.1, 7.0]
+      },
+      O2: {
+        active:  [4.0, 5.2, 4.8, 6.1, 6.5, 6.8, 6.4],
+        average: [3.8, 4.5, 4.2, 5.5, 6.0, 6.2, 6.1]
+      },
+      '°C': {
+        active:  [22.0, 23.5, 23.0, 24.2, 24.5, 25.0, 24.8],
+        average: [21.5, 22.8, 22.5, 23.8, 24.0, 24.4, 24.1]
+      },
+      NO3: {
+        active:  [10.0, 12.0, 11.5, 14.0, 15.0, 16.5, 15.2],
+        average: [12.0, 13.5, 12.8, 15.0, 16.0, 17.2, 16.0]
+      },
+      NO2: {
+        active:  [0.2, 0.35, 0.28, 0.45, 0.5, 0.6, 0.42],
+        average: [0.25, 0.3, 0.32, 0.4, 0.48, 0.55, 0.45]
+      }
+    }
   },
-  O2: {
-    active:  [4.0, 5.2, 4.8, 6.1, 6.5, 6.8, 6.4],
-    average: [3.8, 4.5, 4.2, 5.5, 6.0, 6.2, 6.1]
-  },
-  '°C': {
-    active:  [22.0, 23.5, 23.0, 24.2, 24.5, 25.0, 24.8],
-    average: [21.5, 22.8, 22.5, 23.8, 24.0, 24.4, 24.1]
-  },
-  NO3: {
-    active:  [10.0, 12.0, 11.5, 14.0, 15.0, 16.5, 15.2],
-    average: [12.0, 13.5, 12.8, 15.0, 16.0, 17.2, 16.0]
-  },
-  NO2: {
-    active:  [0.2, 0.35, 0.28, 0.45, 0.5, 0.6, 0.42],
-    average: [0.25, 0.3, 0.32, 0.4, 0.48, 0.55, 0.45]
+  2: {
+    name: 'Aquarium 2',
+    chartData: {
+      pH: {
+        active:  [7.0, 7.1, 7.3, 7.2, 7.4, 7.3, 7.2],
+        average: [6.8, 7.0, 7.1, 7.1, 7.2, 7.2, 7.1]
+      },
+      O2: {
+        active:  [6.0, 6.2, 6.5, 6.4, 6.7, 6.6, 6.5],
+        average: [5.8, 6.0, 6.1, 6.2, 6.3, 6.3, 6.2]
+      },
+      '°C': {
+        active:  [24.0, 24.2, 24.5, 24.3, 24.6, 24.5, 24.4],
+        average: [23.8, 24.0, 24.1, 24.1, 24.2, 24.2, 24.1]
+      },
+      NO3: {
+        active:  [14.0, 15.0, 16.0, 15.5, 16.5, 16.0, 15.8],
+        average: [13.5, 14.2, 15.0, 15.0, 15.5, 15.5, 15.2]
+      },
+      NO2: {
+        active:  [0.15, 0.18, 0.2, 0.19, 0.21, 0.2, 0.19],
+        average: [0.14, 0.16, 0.18, 0.18, 0.19, 0.19, 0.18]
+      }
+    }
   }
 };
+
+// Active dataset loaded from URL
+let currentAquariumId = 1;
+let chartData = JSON.parse(JSON.stringify(aquariumDatasets[1].chartData));
+
+
+function loadAquariumFromURL() {
+  const params = new URLSearchParams(window.location.search);
+  const id = parseInt(params.get('aquarium'), 10);
+
+  if (id === 1 || id === 2) {
+    currentAquariumId = id;
+  } else {
+    currentAquariumId = 1; // default
+  }
+
+  const ds = aquariumDatasets[currentAquariumId];
+  chartData = JSON.parse(JSON.stringify(ds.chartData));
+
+  // Update UI labels
+  const aquaNameEl = document.getElementById('aquariumName');
+  if (aquaNameEl) aquaNameEl.textContent = ds.name;
+
+  const panelTitle = document.getElementById('chartPanelTitle');
+  if (panelTitle) panelTitle.textContent = `Données de ${ds.name.toLowerCase()}`;
+
+  // Ensure selectedIndex is still valid
+  selectedIndex = Math.min(selectedIndex, chartData[currentMetric][selectedCurve].length - 1);
+}
 
 const alertStates = [
   { text: 'STATUT : POISSON CONTENT', color: '#2b9348', fishColor: '#2b9348' },
@@ -277,33 +337,6 @@ function formatNow() {
   return `${dd}/${mm} ${hh}:${min}`;
 }
 
-function addNewDataPoint() {
-  const input = document.getElementById('newMetricValue');
-  if (!input) return;
-  const val = parseFloat(input.value);
-  if (isNaN(val)) return;
-
-  const arr = chartData[currentMetric].active;
-  if (arr.length >= 8) {
-    arr.shift();
-    chartData[currentMetric].average.shift();
-  }
-  arr.push(val);
-  selectedCurve = 'active';
-  selectedIndex = arr.length - 1;
-
-  const unit = metricsConfig[currentMetric].unit ? ' ' + metricsConfig[currentMetric].unit : '';
-  addHistoryEntry(
-    `${currentStudentName} : ${currentMetric} = ${val.toFixed(1).replace('.', ',')}${unit} (${formatNow()})`,
-    '#36a9e1',
-    'NEW'
-  );
-
-  updateDataWindow(val, selectedIndex, 'active');
-  updateFishAlertFromData();
-  if (viewMode === 'graph') drawChart();
-}
-
 function addTodoItem() {
   const input = document.getElementById('newTodoInput');
   const list = document.getElementById('todoList');
@@ -483,7 +516,10 @@ function saveProfile() {
 
 function toggleDarkMode() {
   document.body.classList.toggle('dark-mode');
-  document.getElementById('darkModeSwitch').classList.toggle('on');
+  const sw = document.getElementById('darkModeSwitch');
+  const isDark = document.body.classList.contains('dark-mode');
+  if (sw) sw.classList.toggle('on', isDark);
+  localStorage.setItem('aquaDarkMode', isDark ? '1' : '0');
   updateFishAlertFromData();
   if (viewMode === 'graph') drawChart();
 }
@@ -528,11 +564,21 @@ window.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Restore dark mode from previous page
+  if (localStorage.getItem('aquaDarkMode') === '1') {
+    document.body.classList.add('dark-mode');
+    const sw = document.getElementById('darkModeSwitch');
+    if (sw) sw.classList.add('on');
+  }
+
+  // Load chosen aquarium from URL (?aquarium=1 or ?aquarium=2)
+  loadAquariumFromURL();
+
   viewMode = 'graph';
   document.getElementById('graphView').classList.remove('hidden');
   document.getElementById('numericView').classList.add('hidden');
 
-  updateDataWindow(7.2, 4, 'active');
+  updateDataWindow(chartData[currentMetric][selectedCurve][selectedIndex], selectedIndex, selectedCurve);
   updateFishAlertFromData();
   drawChart();
 });

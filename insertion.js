@@ -1,40 +1,35 @@
-const zoneDate = document.querySelector(".date-jour");
- const aujourdhui = new Date(); // new Date() récupère la date et l'heure de l'ordinateur
+function openSettingsModal() {
+  document.getElementById('settingsModal').classList.add('open');
+}
+function closeSettingsModal() {
+  document.getElementById('settingsModal').classList.remove('open');
+}
+function toggleDarkMode() {
+  document.body.classList.toggle('dark-mode');
+  const sw = document.getElementById('darkModeSwitch');
+  const isDark = document.body.classList.contains('dark-mode');
+  if (sw) sw.classList.toggle('on', isDark);
+  localStorage.setItem('aquaDarkMode', isDark ? '1' : '0');
+}
 
-zoneDate.textContent = "Date : " + aujourdhui.toLocaleDateString("fr-FR"); 
-// toLocaleDateString("fr-FR") l'écrit en fr : jour/mois/année
-// textContent met ce texte dans le paragraphe
+window.addEventListener('DOMContentLoaded', () => {
+  // Restore dark mode
+  if (localStorage.getItem('aquaDarkMode') === '1') {
+    document.body.classList.add('dark-mode');
+    const sw = document.getElementById('darkModeSwitch');
+    if (sw) sw.classList.add('on');
+  }
 
-// Menu hanburger
-const burger = document.querySelector(".burger");
-const menu = document.querySelector(".menu");
+  // Date in top bar
+  const now = new Date();
+  const dd = String(now.getDate()).padStart(2, '0');
+  const mm = String(now.getMonth() + 1).padStart(2, '0');
+  const yy = String(now.getFullYear()).slice(-2);
+  const dateEl = document.getElementById('currentDate');
+  if (dateEl) dateEl.textContent = `Date : ${dd}/${mm}/${yy}`;
 
-burger.addEventListener("click", () => {
-    const ouvert = menu.classList.toggle("ouvert");
-    burger.setAttribute("aria-expanded", ouvert);
-});
-
-document.querySelectorAll("form").forEach((formulaire) => {
-    formulaire.addEventListener("submit", (event) => {
-        event.preventDefault();   // empêche la page de se recharger et preventDefault peremt de bloquer le rechargement de la page
-
-        const message = formulaire.querySelector(".message");
-        const champs = formulaire.querySelectorAll("input[type='number']");
-
-        // pour les mesures : au moins une valeur doit être remplie
-        let vide = champs.length > 0;
-        champs.forEach((champ) => {   //forEach regarde les quatre champs de mesures un par un
-            if (champ.value !== "") vide = false; //si ce champ n'est pas vide, alors le formulaire n'est pas vide
-        });
-
-        if (vide) {
-            message.textContent = "Erreur : remplis au moins une mesure.";
-            message.style.color = "#c00000";
-        } else {
-            message.textContent = "Saisie valide (pas encore enregistrée).";
-            message.style.color = "#1b6e2c";
-        }
-    });
+  const dateJour = document.getElementById('insertionDate');
+  if (dateJour) dateJour.textContent = `${dd}/${mm}/${yy}`;
 });
 
 // Lina

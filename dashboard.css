@@ -1,7 +1,19 @@
 /* ==========================================================================
-   PIXEL-ART AQUARIUM DASHBOARD - BLUE THEME (FULL WIDTH)
+   PIXEL-ART AQUARIUM DASHBOARD -
    Palette: #36a9e1 / #f9ad6b / #d2f2ff
    ========================================================================== */
+.dark-preload body,
+body.dark-mode {
+  --bg: #0f2230;
+  --panel: #173243;
+  --ink: #ffffff;
+  --text: #ffffff;
+  --muted: #cfe8f5;
+  --shadow: #000000;
+  --grid: #21465c;
+  --card-inner: #122a39;
+  --ice: #1d4459;
+}
 
 :root {
   --bg: #eaf9ff;

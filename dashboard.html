@@ -3,12 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aquarium Dashboard - Pixel Edition</title>
+  <title>Page Dashboard - Aqua </title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="/public/bleu-solo.png"
+   <!--Stop white flash on load-->
+  <script>
+  if (localStorage.getItem('aquaDarkMode') === '1') {
+    document.documentElement.classList.add('dark-preload');
+  }
+</script>
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="icon" href="/public/bleu-solo.png">
 </head>
 <body>
 
@@ -42,12 +48,12 @@
         <div style="font-size: 13px; color: var(--muted);">Mode profil / Inscription</div>
       </div>
 
-      <button class="aquarium-selector" onclick="cycleAquarium()">
+      <button class="aquarium-selector" onclick="location.href='choixAquarium.html'">
         <span id="aquariumName">Aquarium 1</span>
         <span>▸</span>
       </button>
 
-      <button class="pixel-btn nav-btn" onclick="scrollToDataInput()">
+         <button class="pixel-btn nav-btn" onclick="location.href='insertion.html'">
         <span class="pixel-icon icon-pen"></span> Insertion des données
       </button>
 
@@ -267,21 +273,6 @@
             <button class="pixel-btn" onclick="addTodoItem()">Ajouter tâche</button>
           </div>
         </div>
-
-        <!-- Data Entry Bar -->
-        <div class="pixel-box" id="dataInputBox" style="margin-top: 14px; padding: 12px;">
-          <div class="panel-title" style="margin: -12px -12px 10px -12px;">
-            <span>Insertion des données étudiant (Ajouter un point sur la courbe)</span>
-          </div>
-          <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
-            <label>Valeur <span id="inputMetricLabel">pH</span> :</label>
-            <input type="number" step="0.1" id="newMetricValue" class="form-input" style="width: 90px;" value="7.4" />
-            <button class="pixel-btn" onclick="addNewDataPoint()">Ajouter sur la courbe</button>
-            <span style="font-size: 15px; color: var(--muted);">(Met à jour la courbe bleue, le panneau chiffré, l'historique et l'alerte poisson)</span>
-          </div>
-        </div>
-
-      </div>
     </section>
 
   </main>
@@ -360,6 +351,6 @@
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script src="dashboard.js"></script>
 </body>
 </html>
