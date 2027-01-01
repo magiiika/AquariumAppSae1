@@ -1,0 +1,927 @@
+@import url('https://fonts.googleapis.com/css2?family=Jersey+10&display=swap'); /* [1] */
+
+/* ==========================================================================
+   info : pour changer la couleur d'un bloc, il suffit de changer son --fill.
+
+   references / recherche de modeles sur internet
+   [1] Police Jersey 10, de Sarah Cadigan-Fried
+       https://fonts.google.com/specimen/Jersey+10/about
+   [2] @property : variables CSS typées, donc animables
+       https://developer.mozilla.org/en-US/docs/Web/API/CSS_Properties_and_Values_API/guide
+   [3] color-mix() : éclaircir ou foncer une couleur
+       https://developer.chrome.com/docs/css-ui/css-color-mix
+   [4] Ombres nettes (box-shadow sans flou) pour le pixel art, Jacque Schrag
+       https://dev.to/jnschrag/creating-pixel-art-with-css-3451
+   [5] Masques CSS, pour colorer les icônes
+       https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_masking/Masking
+
+   couleur : je les ai relevées du fond de la page connexion, celle du pixel art de fond marin
+   (eau #007697, rochers #003551, poissons #FD9814 / #FEDA89 / #8DD627, coraux)
+   ========================================================================== */
+
+/* 1. COULEURS ============================================================== */
+
+:root {
+  /* --ink et --grid sont lus par script.js pour dessiner le graphique */
+  --bg: #CFE9EF;
+  --panel: #FAFEFE;
+  --ink: #003551;
+  --muted: #2A5A70;
+  --blue: #8CCBDD;
+  --blue-dark: #007697;
+  --orange: #F9AD6B;
+  --ice: #BFE3EB;
+  --shadow: #003551;
+  --grid: #B5DBE5;
+  --card-inner: #E3F3F6;
+  --good: #1E6B2E;
+  --warn: #98480A;
+  --bad: #B02A35;
+
+  --deep: #003551;       /* texte foncé, identique jour et nuit */
+  --line: #005484;       /* contours des champs */
+  --row: #FAFEFE;        /* lignes et boutons posés sur une carte */
+  --soft: #C9E7EC;       /* boutons posés sur le blanc */
+  --hover: #FEDA89;
+  --pink: #F4A79A;       /* corail : hors zone */
+  --lime: #C3E96A;       /* vert des petits poissons : bonne zone */
+  --nav: #007697;
+  --nav-item: #A5D7E2;
+
+  --card-chart: #A6D5E2;
+  --card-history: #B9E0D2;
+  --card-alert: #F7BDB0;
+  --card-gallery: #A6D5E2;
+  --card-todo: #DCEFF3;
+
+  /* effet verre : force du reflet et de l'ombre (0 % = aucun effet) */
+  --shine: 55%;
+  --shade: 14%;
+}
+
+body.dark-mode {
+  --orange: #FD9814;
+  --bg: #00141A;
+  --panel: #012A3A;
+  --ink: #E3F6F8;
+  --muted: #ABD4DD;
+  --shadow: #00040D;
+  --grid: #1C5F7B;
+  --card-inner: #024258;
+  --good: #B6EE6A;
+  --warn: #FFC27A;
+  --bad: #FFAEA3;
+
+  --line: #5FB0C4;
+  --row: #003A50;
+  --soft: #035A78;
+  --nav: #005474;
+  --nav-item: #006482;
+
+  --card-chart: #024872;
+  --card-history: #0B4F50;
+  --card-alert: #6B3345;
+  --card-gallery: #005A78;
+  --card-todo: #01384D;
+
+  --shine: 13%;
+  --shade: 35%;
+}
+
+/* 2. BLOCS PIXEL =========================================================== */
+
+/* --fill est déclarée comme une couleur pour pouvoir être animée au survol [2] */
+@property --fill {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: #FFFFFF;
+}
+
+/* sur tous les blocs il y a un reflet en haut, ombre en bas, et coins en escalier obtenus
+   en superposant 3 rectangles pour donner l'effet pixel.
+   color-mix() calcule le reflet et l'ombre à partir de --fill [3] */
+.pixel-box,
+.top-bar,
+.date-box,
+.pixel-btn,
+.aquarium-selector,
+.metric-tab,
+.chart-wrapper,
+.history-item,
+.todo-item,
+.setting-row,
+.alert-status,
+.ph-main-box,
+.ph-sub-box {
+  --step: 4px;
+  --fade: 60%;
+  --glass: linear-gradient(
+    color-mix(in srgb, var(--fill), white calc(var(--shine) * 1.4)) 2px,
+    color-mix(in srgb, var(--fill), white var(--shine)) 0,
+    var(--fill) var(--fade) calc(100% - 4px),
+    color-mix(in srgb, var(--fill), var(--shadow) var(--shade)) 0);
+  background:
+    var(--glass) center / calc(100% - 4 * var(--step)) 100% no-repeat,
+    var(--glass) center / calc(100% - 2 * var(--step)) calc(100% - 2 * var(--step)) no-repeat,
+    var(--glass) center / 100% calc(100% - 4 * var(--step)) no-repeat;
+}
+
+.pixel-box,
+.top-bar,
+.chart-wrapper {
+  --fill: var(--panel);
+  --fade: 72px;
+}
+
+.top-bar,
+.profile-card,
+.center-col > .pixel-box {
+  --step: 6px;
+}
+
+.pixel-btn,
+.aquarium-selector,
+.profile-card,
+.history-item,
+.todo-item,
+.alert-status {
+  --fill: var(--row);
+}
+
+.ph-main-box,
+.ph-sub-box {
+  --fill: var(--panel);
+}
+
+.metric-tab,
+.date-box,
+.setting-row {
+  --fill: var(--card-inner);
+}
+
+.view-panel { --fill: var(--card-chart); }
+.history-panel { --fill: var(--card-history); }
+.alert-panel { --fill: var(--card-alert); }
+.gallery-panel,
+#dataInputBox { --fill: var(--card-gallery); }
+.todo-panel { --fill: var(--card-todo); }
+.mode-bar .pixel-btn,
+.modal-content .pixel-btn { --fill: var(--soft); }
+.nav-btn { --fill: var(--nav-item); }
+
+.pixel-btn.active,
+.metric-tab.active {
+  --fill: var(--orange);
+  --ink: var(--deep);
+}
+
+.metric-tab.active {
+  --fill: #7CC6D8;
+}
+
+/* survol jaune : le texte repasse en foncé, même la nuit */
+.pixel-btn:not(.active):hover,
+.metric-tab:not(.active):hover,
+.aquarium-selector:hover,
+.profile-card:hover,
+.history-item:hover,
+.todo-item:hover {
+  --fill: var(--hover);
+  --ink: var(--deep);
+  --muted: var(--deep);
+  --line: var(--deep);
+  --panel: #FAFEFE;
+}
+
+/* 3. BASE ================================================================== */
+
+* {
+  box-sizing: border-box;
+  image-rendering: pixelated;
+  user-select: none;
+  font-synthesis: none;
+}
+
+body {
+  margin: 0;
+  display: grid;
+  grid-template: auto 1fr / 264px minmax(0, 1fr); 
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font: 22px/1.15 'Jersey 10', 'VT323', monospace;
+}
+
+h1 {
+  margin: 0;
+  font: inherit;
+}
+
+button,
+input {
+  font: inherit;
+  color: var(--ink);
+  border: 0;
+}
+
+button {
+  cursor: pointer;
+  text-align: left;
+  transition: --fill 0.15s, transform 0.1s;
+}
+
+button:active {
+  transform: translateY(2px);
+}
+
+input {
+  user-select: text;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: -5px;
+}
+
+.pixel-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px 13px;
+}
+
+.panel-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0 0 8px;
+  font-size: 25px;
+}
+
+.pixel-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  background: currentColor;
+  mask: var(--icon) center / 100% no-repeat;
+}
+
+/* icônes dessinées sur une grille de 10 x 10 pixels, utilisées en masque [5] */
+.icon-pen { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath stroke='red' d='M6 0.5h2M5 1.5h4M4 2.5h1M6 2.5h4M3 3.5h1M7 3.5h2M2 4.5h1M6 4.5h1M1 5.5h1M5 5.5h1M0 6.5h2M4 6.5h1M0 7.5h4M0 8.5h3'/%3E%3C/svg%3E"); }
+.icon-chart { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath stroke='red' d='M7 1.5h2M7 2.5h2M4 3.5h2M7 3.5h2M4 4.5h2M7 4.5h2M1 5.5h1M4 5.5h2M7 5.5h2M0 6.5h2M4 6.5h2M7 6.5h2M0 7.5h2M4 7.5h2M7 7.5h2M0 9.5h10'/%3E%3C/svg%3E"); }
+.icon-list { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath stroke='red' d='M0 0.5h2M0 1.5h2M3 1.5h7M0 4.5h2M0 5.5h2M3 5.5h7M0 8.5h2M0 9.5h2M3 9.5h7'/%3E%3C/svg%3E"); }
+.icon-gear { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath stroke='red' d='M4 0.5h2M1 1.5h1M3 1.5h4M8 1.5h1M1 2.5h8M2 3.5h2M6 3.5h2M0 4.5h3M7 4.5h3M0 5.5h3M7 5.5h3M2 6.5h2M6 6.5h2M1 7.5h8M1 8.5h1M3 8.5h4M8 8.5h1M4 9.5h2'/%3E%3C/svg%3E"); }
+.icon-bolt { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath stroke='red' d='M2 0.5h6M1 1.5h1M8 1.5h1M0 2.5h1M4 2.5h1M9 2.5h1M0 3.5h1M4 3.5h1M9 3.5h1M0 4.5h1M4 4.5h1M9 4.5h1M0 5.5h1M4 5.5h3M9 5.5h1M0 6.5h1M9 6.5h1M0 7.5h1M9 7.5h1M1 8.5h1M8 8.5h1M2 9.5h6'/%3E%3C/svg%3E"); }
+.icon-warn { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath stroke='red' d='M4 0.5h2M3 1.5h4M3 2.5h4M2 3.5h2M6 3.5h2M2 4.5h2M6 4.5h2M1 5.5h3M6 5.5h3M1 6.5h3M6 6.5h3M0 7.5h10M0 8.5h4M6 8.5h4M0 9.5h10'/%3E%3C/svg%3E"); }
+.icon-search { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath stroke='red' d='M2 0.5h4M1 1.5h1M6 1.5h1M0 2.5h1M7 2.5h1M0 3.5h1M7 3.5h1M0 4.5h1M7 4.5h1M0 5.5h1M7 5.5h1M1 6.5h1M6 6.5h1M2 7.5h4M7 7.5h1M8 8.5h1M9 9.5h1'/%3E%3C/svg%3E"); }
+.icon-pin { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath stroke='red' d='M3 0.5h4M4 1.5h2M4 2.5h2M3 3.5h4M2 4.5h6M1 5.5h8M4 6.5h2M4 7.5h2M4 8.5h2M4 9.5h2'/%3E%3C/svg%3E"); }
+
+/* 4. EN-TÊTE =============================================================== */
+
+.app-grid {
+  display: contents;
+}
+
+.top-bar {
+  grid-area: 1 / 2;
+  margin: 12px;
+  padding: 10px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 28px;
+}
+
+.logo-brand {
+  width: 175px;
+  padding: 15px;
+  margin-bottom: -11px;
+}
+
+/* le logo finit en bleu marine : il garde un fond clair la nuit */
+body.dark-mode .logo-brand {
+  margin: 0;
+  padding: 8px 15px;
+  background: #DCEFF3;
+}
+
+.date-box {
+  padding: 9px 18px;
+}
+
+/* 5. NAVIGATION ============================================================ */
+
+.sidebar {
+  grid-area: 1 / 1 / -1 / 2;
+  position: sticky;      /* reste visible quand on fait défiler la page */
+  top: 0;
+  height: 100vh;
+  min-height: 670px;
+  background: var(--nav);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.profile-card {
+  padding: 16px 12px 20px;
+  text-align: center;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.avatar-circle {
+  width: 82px;
+  height: 82px;
+  margin: 0 auto 8px;
+  display: grid;
+  place-items: center;
+  background: #D6EEF3;
+  border-radius: 50%;
+}
+
+.aquarium-selector {
+  display: flex;
+  justify-content: space-between;
+  padding: 11px 16px 14px;
+  align-items: center;
+}
+
+.aquarium-selector span:last-child {
+  padding: 1px 7px;
+  border: 2px solid var(--line);
+}
+
+.nav-btn {
+  flex: 1;
+  justify-content: center;
+  min-height: 76px;
+  padding: 10px 46px 14px;
+  font-size: 26px;
+  line-height: 1;
+  text-align: center;
+}
+
+.nav-btn .pixel-icon {
+  display: none;
+}
+
+.nav-btn:last-child {
+  font-size: 0;
+}
+
+.nav-btn:last-child .pixel-icon {
+  display: block;
+  width: 50px;
+  height: 50px;
+}
+
+/* 6. TABLEAU DE BORD ======================================================= */
+
+.center-col {
+  grid-area: 2 / 2;
+  min-width: 0;
+  margin: 0 12px 12px;
+}
+
+.dashboard-header,
+.mode-bar,
+.numeric-header,
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+.dashboard-title {
+  font-size: 35px;
+}
+
+.mode-bar {
+  margin-top: 16px;
+}
+
+.metric-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.metric-tab {
+  padding: 8px 14px 11px;
+}
+
+.dashboard-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.view-panel,
+.history-panel,
+.alert-panel,
+.gallery-panel,
+.todo-panel,
+.modal-box {
+  padding: 14px;
+}
+
+.view-panel,
+.center-sub-col,
+.history-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.view-section {
+  margin: auto 0;
+}
+
+.view-section.hidden {
+  display: none;
+}
+
+/* Graphique */
+.chart-wrapper {
+  max-width: 620px;
+  margin: 24px auto;
+  padding: 47px;
+}
+
+/* Inchangé : le calcul des clics sur les points en dépend */
+canvas#phCanvas {
+  width: 100%;
+  height: 250px;
+  display: block;
+  cursor: crosshair;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  max-width: 612px;
+  margin: 0 auto;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.legend-swatch {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* Vue chiffrée */
+.numeric-layout {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.numeric-metric-title {
+  font-size: 28px;
+}
+
+.ph-main-box {
+  margin: 12px 0;
+  padding: 18px 20px 26px;
+}
+
+.ph-big-value {
+  margin: 10px 0 20px;
+  font-size: 60px;
+  text-align: center;
+}
+
+.gauge-container {
+  position: relative;
+  padding-top: 26px;
+}
+
+.gauge-bar {
+  height: 22px;
+  display: flex;
+  border: 2px solid var(--deep);
+}
+
+/* corail = hors zone, vert-jaune = bonne zone */
+.gauge-seg-low,
+.gauge-seg-high {
+  width: 25%;
+  background: var(--pink);
+}
+
+.gauge-seg-mid {
+  width: 25%;
+  background: var(--lime);
+  border: solid var(--deep);
+  border-width: 0 2px;
+}
+
+.gauge-seg-high {
+  width: 50%;
+}
+
+.gauge-pointer,
+.gauge-marker {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.gauge-pointer {
+  top: -4px;
+  font-size: 20px;
+  white-space: nowrap;
+}
+
+.gauge-marker {
+  bottom: -6px;
+  width: 6px;
+  height: 34px;
+  background: var(--ink);
+}
+
+.ph-sub-boxes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.ph-sub-box {
+  padding: 14px;
+  text-align: center;
+}
+
+.ph-sub-val {
+  margin-top: 6px;
+  font-size: 31px;
+}
+
+.user-switcher {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.switch-avatar {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: var(--row);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.switch-avatar:hover {
+  background: var(--hover);
+}
+
+.switch-avatar.active {
+  box-shadow: 0 0 0 4px var(--orange);
+}
+
+.user-switcher .pixel-btn,
+.setting-row .pixel-btn {
+  width: 44px;
+  height: 44px;
+  padding: 0 !important;
+  justify-content: center;
+}
+
+/* 7. HISTORIQUE, ALERTE, GALERIE =========================================== */
+
+.center-sub-col {
+  gap: 12px;
+}
+
+.history-panel {
+  max-height: 180px;
+}
+
+#historyList {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--blue-dark) transparent;
+}
+
+.history-item,
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  color: var(--ink);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.history-item {
+  margin-bottom: 6px;
+  font-size: 20px;
+}
+
+.history-icon {
+  min-width: 46px;
+  padding: 3px 8px;
+  flex-shrink: 0;
+  text-align: center;
+  background: var(--ice);
+  color: var(--deep);
+}
+
+/* Bleu vif de l'étiquette NEW, adouci pour que le texte reste lisible */
+.history-icon[style*="54, 169, 225"] { background: var(--blue) !important; }
+
+.alert-panel {
+  text-align: center;
+}
+
+.alert-status {
+  margin-top: 6px;
+  padding: 3px 12px 6px;
+  color: var(--good);
+}
+
+/* Couleurs écrites par le JS, remplacées par des teintes plus lisibles */
+.alert-status[style*="43, 147, 72"] { color: var(--good) !important; }
+.alert-status[style*="224, 122, 31"] { color: var(--warn) !important; }
+.alert-status[style*="214, 40, 57"] { color: var(--bad) !important; }
+
+.gallery-panel {
+  flex: 1;
+}
+
+.gallery-stage {
+  position: relative;
+  aspect-ratio: 2;
+  overflow: hidden;
+}
+
+/* L'animation est cadrée sur l'eau : le meuble et les bords sont hors champ
+.gallery-stage video {
+  position: absolute;
+  left: -10.8%;
+  bottom: 0;
+  width: 122%;
+  transform: translateY(18.5%);
+  image-rendering: auto;
+} */
+
+/* 8. TO-DO ET SAISIE ======================================================= */
+
+.todo-list {
+  display: grid;
+  gap: 8px;
+}
+
+.todo-item {
+  padding: 6px 12px 8px;
+}
+
+.todo-item.done > span {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+/* Contour pixel : 4 ombres nettes, les coins restent vides [4] */
+.todo-checkbox,
+.pixel-switch,
+.form-input {
+  margin: 2px;
+  background: var(--panel);
+  box-shadow: 0 -2px var(--line), 0 2px var(--line), -2px 0 var(--line), 2px 0 var(--line);
+}
+
+.todo-checkbox {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  font-size: 25px;
+  line-height: 1;
+  text-align: center;
+}
+
+.todo-item.done .todo-checkbox {
+  background: var(--lime);
+  color: var(--deep);
+}
+
+.todo-meta {
+  margin-left: auto;
+  font-size: 20px;
+  color: var(--muted);
+  text-align: right;
+}
+
+.todo-add-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.form-input {
+  padding: 9px 16px;
+}
+
+.form-input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.todo-add-bar .form-input {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+/* 9. FENÊTRES MODALES ====================================================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  padding: 16px;
+  display: none;
+  place-items: center;
+  background: rgba(0, 20, 26, 0.6);
+}
+
+.modal-overlay.open {
+  display: grid;
+}
+
+.modal-box {
+  width: 460px;
+  max-width: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+.modal-content,
+.form-group {
+  display: grid;
+  gap: 10px;
+}
+
+.setting-row {
+  min-height: 54px;
+  padding: 8px 14px;
+}
+
+/* Croix de fermeture */
+.panel-title span[onclick] {
+  padding: 4px 10px;
+}
+
+.panel-title span[onclick]:hover {
+  background: var(--hover);
+  color: var(--deep);
+}
+
+.pixel-switch {
+  width: 56px;
+  height: 30px;
+  padding: 7px;
+  cursor: pointer;
+}
+
+.pixel-switch::after {
+  content: '';
+  display: block;
+  width: 16px;
+  height: 16px;
+  background: var(--ink);
+}
+
+.pixel-switch.on {
+  background: var(--orange);
+}
+
+.pixel-switch.on::after {
+  margin-left: 26px;
+  background: var(--deep);
+}
+
+/* 10. TAILLES ÉCRITES DANS LE HTML ========================================= */
+
+/* !important : seul moyen de passer devant les style="" de index.html */
+#profileDisplayName {
+  font-size: 25px !important;
+}
+
+#profileDisplayName + div,
+#modeHint,
+#alertReasonText,
+#dataInputBox .pixel-btn + span,
+.setting-row > span + span {
+  font-size: 20px !important;
+}
+
+#alertReasonText,
+#dataInputBox .pixel-btn + span {
+  color: var(--ink) !important;
+}
+
+#dataInputBox .panel-title {
+  margin: 0 0 8px !important;
+}
+
+/* 11. RESPONSIVE =========================================================== */
+
+@media (max-width: 1050px) {
+  body {
+    grid-template: auto auto 1fr / minmax(0, 1fr);
+  }
+
+  .top-bar,
+  .center-col {
+    grid-area: auto;
+    margin: 12px;
+  }
+
+  /* le menu passe au-dessus du tableau de bord, la courbe passe en bas */
+  .sidebar {
+    grid-area: auto;
+    position: static;
+    height: auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .profile-card,
+  .aquarium-selector {
+    grid-column: 1 / -1;
+  }
+
+  .dashboard-main-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .history-panel {
+    max-height: 260px;
+  }
+}
+
+@media (max-width: 620px) {
+  .brand {
+    font-size: 22px;
+  }
+
+  .logo-brand {
+    width: 130px;
+    padding: 10px;
+  }
+
+  .sidebar {
+    grid-template-columns: 1fr;
+  }
+
+  .center-col > .pixel-box {
+    padding: 16px 10px !important;
+  }
+
+  .chart-wrapper {
+    margin: 0 auto 10px;
+    padding: 16px 8px;
+  }
+
+  .todo-item {
+    flex-wrap: wrap;
+  }
+
+  .todo-item > span:not(.todo-meta) {
+    flex: 1;
+  }
+
+  .todo-meta {
+    width: 100%;
+    margin-left: 40px;
+    text-align: left;
+  }
+}
