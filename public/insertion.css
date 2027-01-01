@@ -187,4 +187,15 @@ button { color: #222; }
     max-width: none;
 }
 
+/* Choix de l'aquarium */
+.menu button {
+    margin: 0;
+    padding: 15px 10px;
+    background: white;
+    border-radius: 0;
+}
+
+.liste-aquariums { display: none; flex-direction: column; }
+.liste-aquariums.ouvert { display: flex; }
+
 /*Lina*/

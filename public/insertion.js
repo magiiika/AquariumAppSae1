@@ -37,4 +37,23 @@ document.querySelectorAll("form").forEach((formulaire) => {
     });
 });
 
+
+const boutonAquarium = document.querySelector(".choix-aquarium");
+const listeAquariums = document.querySelector(".liste-aquariums");
+
+// ouvrir ou fermer la liste
+boutonAquarium.addEventListener("click", () => {
+    const ouvert = listeAquariums.classList.toggle("ouvert");
+    boutonAquarium.setAttribute("aria-expanded", ouvert);
+});
+
+// choisir un aquarium
+listeAquariums.querySelectorAll("button").forEach((bouton) => {
+    bouton.addEventListener("click", () => {
+        boutonAquarium.textContent = bouton.dataset.nom + " ▾";
+        listeAquariums.classList.remove("ouvert");
+        boutonAquarium.setAttribute("aria-expanded", false);
+    });
+});
+
 // Lina
