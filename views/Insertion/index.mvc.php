@@ -17,7 +17,7 @@
     <a href="/insertion/index" aria-current="page">Insertion des données</a>
     <a href="#">Tableau de bord</a>
     <a href="#">Suivi et organisation</a>
-    <a href="#" aria-label="Paramètres">⚙️</a>
+    <button type="button" class="reglages" aria-label="Mode sombre" aria-pressed="false">⚙️</button>
 </nav>
 <main>
     <h1>Insertion des données</h1>

@@ -1,182 +1,205 @@
+:root {
+    color-scheme: light;
+}
+
 * {
     box-sizing: border-box;
 }
 
 body {
-    font-family: Arial, sans-serif;
+    display: flex;
+    max-width: none;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background: white;
     color: #222;
-    padding: 20px;
+    font: 15px Arial, sans-serif;
 }
 
-.mesures {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    /* 2 colonnes égales */
-    gap: 20px;
-    max-width: 600px;
-}
-
-.carte {
-    display: flex;
-    flex-direction: column;
-    /* nom au-dessus du champ */
-    gap: 10px;
-    padding: 20px;
-    border: 2px solid #333;
-    text-align: center;
-}
-
-input {
-    padding: 12px;
-    border: 2px solid #333;
-    border-radius: 12px;
-}
-
-button {
-    grid-column: 1 / -1;
-    /* prend toute la largeur */
-    padding: 12px;
-    background: #b2f2bb;
-    border: 2px solid #333;
-    border-radius: 12px;
-    cursor: pointer;
-}
-
-.haut {
-    display: flex;
-    /* les deux blocs côte à côte */
-    flex-wrap: wrap;
-    /* l'un sous l'autre si l'écran est petit */
-    align-items: flex-start;
-    gap: 20px;
-}
-
-.mesures {
-    flex: 1;
-    min-width: 280px;
-}
-
-.nourrissage {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    width: 280px;
-    padding: 20px;
-    border: 2px solid #333;
-}
-
-.nourrissage h2 {
+h1,
+h2,
+label {
+    color: #222;
     margin: 0;
 }
 
+h1 {
+    font-size: 24px;
+}
 
-.observation {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    max-width: 900px;
-    /* 600 (mesures) + 20 (espace) + 280 (nourrissage) */
-    margin-top: 20px;
-    padding: 20px;
+h2 {
+    font-size: 17px;
+}
+
+input,
+textarea,
+button {
+    width: 100%;
+    margin: 0;
+    padding: 7px 10px;
     border: 2px solid #333;
+    border-radius: 10px;
+    background: white;
+    color: #222;
+    font: inherit;
 }
 
-textarea {
-    padding: 12px;
-    border: 2px solid #333;
-    border-radius: 12px;
-    font-family: inherit;
-    /* même police que la page */
+input[type="checkbox"] {
+    width: auto;
 }
 
-/* Parte de gauche */
-body {
-    display: flex;
-    /* menu à gauche, contenu à droite */
-    align-items: flex-start;
-    gap: 30px;
+button {
+    background: #b2f2bb;
+    cursor: pointer;
 }
 
-main {
-    flex: 1;
+button:hover {
+    background: #9be8a8;
 }
 
+/* Menu */
 .menu {
     display: flex;
     flex-direction: column;
-    /* les liens l'un sous l'autre */
-    gap: 15px;
-    width: 180px;
+    justify-content: space-between; /* réparti sur toute la hauteur */
+    gap: 10px;
+    width: 200px;
+    padding: 15px;
+    border-right: 2px solid #333;
     text-align: center;
 }
 
-.menu a {
-    padding: 20px 10px;
+.menu a,
+.menu .choix-aquarium {
+    padding: 16px 8px;
     border: 2px solid #333;
+    border-radius: 0;
+    background: white;
     color: #222;
     text-decoration: none;
 }
 
 .menu a[aria-current="page"] {
     background: #d0ebff;
-    /* page actuelle en bleu */
 }
 
 .menu a[aria-label="Paramètres"] {
     font-size: 32px;
+    padding: 6px;
+}
+
+.liste-aquariums {
+    display: none;
+}
+
+.liste-aquariums.ouvert {
+    display: block;
+}
+
+.liste-aquariums button {
+    background: white;
+}
+
+/* Contenu */
+main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto 1fr; /* l'observation remplit le bas */
+    gap: 12px;
+    padding: 15px 20px;
+}
+
+.entete {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .date-jour {
-    max-width: 900px;
-    /* même largeur que les blocs */
-    text-align: right;
+    margin: 0;
+    align-self: center;
+}
+
+.haut,
+.observation {
+    grid-column: 1 / -1;
+}
+
+.haut {
+    display: flex;
+    gap: 12px;
+}
+
+.mesures {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr 1fr auto auto;
+    gap: 10px;
+    padding: 12px;
+    border: 2px solid #333;
+}
+
+.mesures h2,
+.mesures button,
+.message {
+    grid-column: 1 / -1;
+}
+
+.carte {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 20px;
+    border: 2px solid #333;
+    text-align: center;
+}
+
+.nourrissage,
+.observation {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px;
+    border: 2px solid #333;
+}
+
+.nourrissage {
+    width: 250px;
+}
+
+.observation textarea {
+    flex: 1;
+    min-height: 50px;
 }
 
 .message {
-    grid-column: 1 / -1;
     margin: 0;
 }
 
 .burger {
     display: none;
-    /* caché sur ordinateur */
 }
 
-.mesures h2 {
-    grid-column: 1 / -1;
-    margin: 0;
-    /* titre sur toute la largeur */
+:focus-visible {
+    outline: 4px solid #1a5fb4;
+    outline-offset: 2px;
 }
 
-/* Menu sur toute la hauteur (ordinateur seulement) */
-@media (min-width: 701px) {
-    .menu {
-        position: sticky;
-        /* reste en place quand on défile */
-        top: 0;
-        align-self: flex-start;
-        height: 100vh;
-        /* toute la hauteur de l'écran */
-        margin: 0;
-        overflow-y: auto;
-        /* défile si l'écran est trop petit */
-    }
-}
-
-/* Version téléphone */
+/* Téléphone */
 @media (max-width: 700px) {
     body {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
-        margin: 0;
+        display: block;
         padding: 15px;
     }
 
     .burger {
         display: block;
-        align-self: flex-start;
-        padding: 6px 14px;
+        width: auto;
         font-size: 24px;
         background: white;
     }
@@ -184,50 +207,26 @@ main {
     .menu {
         display: none;
         width: 100%;
-        gap: 8px;
+        border: none;
+        padding: 10px 0;
     }
 
     .menu.ouvert {
         display: flex;
     }
 
-    .menu a {
-        padding: 12px;
+    main {
+        display: flex;
+        flex-direction: column;
+        padding: 10px 0;
     }
 
-    h1 {
-        font-size: 24px;
-        margin: 10px 0;
-    }
-
-    .date-jour {
-        text-align: left;
-        margin-top: 0;
+    .entete {
+        flex-wrap: wrap;
     }
 
     .haut {
         flex-direction: column;
-        align-items: stretch;
-    }
-
-    .mesures {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        /* ne déborde plus */
-        gap: 10px;
-        min-width: 0;
-    }
-
-    .carte {
-        padding: 10px;
-    }
-
-    input,
-    textarea {
-        width: 100%;
-    }
-
-    input[type="checkbox"] {
-        width: auto;
     }
 
     .nourrissage {
@@ -235,60 +234,49 @@ main {
     }
 }
 
-
-/* Corrections des styles de water.css */
-:root {
-    color-scheme: light;
-}
-
-/* calendrier et cases en clair */
-
-body {
-    max-width: none;
-    /* toute la largeur de l'écran */
+.menu p {
     margin: 0;
-    background: white;
-    color: #222;
 }
 
-h1,
-h2,
-label {
-    color: #222;
+.menu p::before {
+    /* photo de profil ronde */
+    content: "";
+    display: block;
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 5px;
+    border: 2px solid #333;
+    border-radius: 50%;
+    background: url("/curseur-poisson.png") center / 60px no-repeat;
 }
 
-input,
-textarea {
-    background: white;
-    color: #222;
+/* Bouton réglages */
+.menu .reglages { font-size: 32px; background: white; border-radius: 0; }
+
+/* Mode sombre : tout devient foncé avec le texte blanc */
+body.sombre,
+body.sombre .menu *,
+body.sombre main * {
+    background: #1f2a37;
+    color: white;
 }
 
-button {
-    color: #222;
+/* Les exceptions : boutons verts, page actuelle et messages */
+body.sombre button[type="submit"] { 
+    background: #1b6e2c;
+ }
+body.sombre .menu a[aria-current="page"] { 
+    background: #1c5d8c; 
+}
+body.sombre .message:not(:empty) { 
+    background: white; 
 }
 
-/* Utiliser toute la largeur */
-.mesures,
-.observation,
-.date-jour {
-    max-width: none;
+/* Haut plus grand, observation plus petite (ordinateur) */
+@media (min-width: 701px) {
+    body { font-size: 18px; }                    /* texte plus grand */
+    main { grid-template-rows: auto 1fr auto; }  /* le haut prend la place libre */
+    main input { padding: 14px; }                /* champs plus hauts */
+    .observation textarea { flex: none; height: 110px; }
 }
-
-/* Choix de l'aquarium */
-.menu button {
-    margin: 0;
-    padding: 15px 10px;
-    background: white;
-    border-radius: 0;
-}
-
-.liste-aquariums {
-    display: none;
-    flex-direction: column;
-}
-
-.liste-aquariums.ouvert {
-    display: flex;
-}
-
 /*Lina*/

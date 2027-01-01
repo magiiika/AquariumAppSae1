@@ -38,6 +38,7 @@ document.querySelectorAll("form").forEach((formulaire) => {
 });
 
 
+// Bouton choix aquariums menu 
 const boutonAquarium = document.querySelector(".choix-aquarium");
 const listeAquariums = document.querySelector(".liste-aquariums");
 
@@ -56,4 +57,19 @@ listeAquariums.querySelectorAll("button").forEach((bouton) => {
     });
 });
 
+
+// Mode Sombre/Clair 
+const reglages = document.querySelector(".reglages");
+
+// au chargement, on reprend le dernier choix
+if (localStorage.getItem("mode") === "sombre") {
+    document.body.classList.add("sombre");
+    reglages.setAttribute("aria-pressed", true);
+}
+
+reglages.addEventListener("click", () => {
+    const sombre = document.body.classList.toggle("sombre");
+    reglages.setAttribute("aria-pressed", sombre);
+    localStorage.setItem("mode", sombre ? "sombre" : "clair");
+});
 // Lina
