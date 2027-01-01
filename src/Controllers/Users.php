@@ -59,8 +59,9 @@ class Users extends Controller
         ]);
         }
         
-        $user->setPassword(password_hash($password, PASSWORD_DEFAULT)) // Hashage du mot de passe
-         ->addRoles("user");
+        // C'est cette ligne qui fait l'inscription dans la bdd, essentielle 
+        $user->setPassword(password_hash($password, PASSWORD_DEFAULT)) // Récupération du mdp tapé par le user, hashage du mot de passe
+         ->addRoles("user"); // On ajoute le rôle user à l'objet user. Ça pourrait aussi être admin ajouté à l'objet user. 
         $this->repository->insert($user); // On demande au repository d'ajouter le nouvel utilisateur dans la bdd
 
         return $this->redirect("/login"); // L'utilisateur est renvoyé sur la page login
