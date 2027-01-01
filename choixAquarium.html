@@ -1,40 +1,103 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Choix de l'aquarium</title>
-    <link rel="stylesheet" href="choixAquarium.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Choix de l'aquarium - Aqua</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+   <!--Stop white flash on load-->
+  <script>
+    if (localStorage.getItem('aquaDarkMode') === '1') {
+    document.documentElement.classList.add('dark-preload');
+    }
+    </script>
+  <link rel="stylesheet" href="choixAquarium.css">
+  <link rel="icon" href="/public/bleu-solo.png">
 </head>
-
 <body>
-    <h1>Bienvenue</h1>
-    <section class="aquariums">
 
-        <!--Premier aquarium -->
-        <a href="#" class="aquarium">
-            <div class="image-aquarium">
-                <video autoplay loop muted playsinline>
-                    <source src="public/videos/Aquarium1_V2.mp4" type="video/mp4">
-                    Votre navigateur ne supporte pas la vidéo.
-                </video>
-            </div>
-            <h2>Aquarium 1</h2>
-        </a>
+  <!-- TOP-RIGHT SETTINGS BUTTON (same look as dashboard) -->
+  <button class="pixel-btn settings-btn-top" onclick="openSettingsModal()">
+    <span class="pixel-icon icon-gear"></span> Paramètres système
+  </button>
 
-        <!--Deuxième aquarium-->
-        <a href="#" class="aquarium">
-            <div class="image-aquarium">
-                <video autoplay loop muted playsinline>
-                    <source src="public/videos/Aquarium2_V3.mp4" type="video/mp4">
-                    Votre navigateur ne supporte pas la vidéo.
-                </video>
-            </div>
-            <h2>Aquarium 2</h2>
-        </a>
+  <h1>Bienvenue</h1>
 
-    </section>
+  <section class="aquariums">
+
+    <!-- Aquarium 1 -->
+    <a href="dashboard.html?aquarium=1" class="aquarium">
+      <div class="image-aquarium">
+        <video autoplay loop muted playsinline>
+          <source src="public/videos/Aquarium1_V2.mp4" type="video/mp4">
+          Votre navigateur ne supporte pas la vidéo.
+        </video>
+      </div>
+      <h2>Aquarium 1</h2>
+    </a>
+
+    <!-- Aquarium 2 -->
+    <a href="dashboard.html?aquarium=2" class="aquarium">
+      <div class="image-aquarium">
+        <video autoplay loop muted playsinline>
+          <source src="public/videos/Aquarium2_V3.mp4" type="video/mp4">
+          Votre navigateur ne supporte pas la vidéo.
+        </video>
+      </div>
+      <h2>Aquarium 2</h2>
+    </a>
+
+  </section>
+
+  <!-- SETTINGS MODAL (same as dashboard) -->
+  <div class="modal-overlay" id="settingsModal">
+    <div class="modal-box pixel-box">
+      <div class="panel-title">
+        <span>Paramètres système</span>
+        <span style="cursor:pointer;" onclick="closeSettingsModal()">✕</span>
+      </div>
+      <div class="modal-content">
+        <div class="setting-row">
+          <span>Mode nuit</span>
+          <div class="pixel-switch" id="darkModeSwitch" onclick="toggleDarkMode()"></div>
+        </div>
+        <div class="setting-row">
+          <span>Conditions d'utilisateur</span>
+          <span style="font-size: 16px; color: var(--muted);">Usage scolaire</span>
+        </div>
+        <div class="setting-row">
+          <span>Droits d'auteur</span>
+          <span style="font-size: 16px; color: var(--muted);">Binôme / Planning</span>
+        </div>
+        <button class="pixel-btn" onclick="closeSettingsModal()" style="justify-content: center; margin-top: 4px;">
+          Fermer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openSettingsModal() {
+      document.getElementById('settingsModal').classList.add('open');
+    }
+    function closeSettingsModal() {
+      document.getElementById('settingsModal').classList.remove('open');
+    }
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+      const sw = document.getElementById('darkModeSwitch');
+      const isDark = document.body.classList.contains('dark-mode');
+      sw.classList.toggle('on', isDark);
+      localStorage.setItem('aquaDarkMode', isDark ? '1' : '0');
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+      if (localStorage.getItem('aquaDarkMode') === '1') {
+        document.body.classList.add('dark-mode');
+        document.getElementById('darkModeSwitch').classList.add('on');
+      }
+    });
+  </script>
 </body>
-
 </html>

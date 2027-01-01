@@ -1,0 +1,282 @@
+:root {
+    color-scheme: light;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    max-width: none;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background: white;
+    color: #222;
+    font: 15px Arial, sans-serif;
+}
+
+h1,
+h2,
+label {
+    color: #222;
+    margin: 0;
+}
+
+h1 {
+    font-size: 24px;
+}
+
+h2 {
+    font-size: 17px;
+}
+
+input,
+textarea,
+button {
+    width: 100%;
+    margin: 0;
+    padding: 7px 10px;
+    border: 2px solid #333;
+    border-radius: 10px;
+    background: white;
+    color: #222;
+    font: inherit;
+}
+
+input[type="checkbox"] {
+    width: auto;
+}
+
+button {
+    background: #b2f2bb;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #9be8a8;
+}
+
+/* Menu */
+.menu {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* réparti sur toute la hauteur */
+    gap: 10px;
+    width: 200px;
+    padding: 15px;
+    border-right: 2px solid #333;
+    text-align: center;
+}
+
+.menu a,
+.menu .choix-aquarium {
+    padding: 16px 8px;
+    border: 2px solid #333;
+    border-radius: 0;
+    background: white;
+    color: #222;
+    text-decoration: none;
+}
+
+.menu a[aria-current="page"] {
+    background: #d0ebff;
+}
+
+.menu a[aria-label="Paramètres"] {
+    font-size: 32px;
+    padding: 6px;
+}
+
+.liste-aquariums {
+    display: none;
+}
+
+.liste-aquariums.ouvert {
+    display: block;
+}
+
+.liste-aquariums button {
+    background: white;
+}
+
+/* Contenu */
+main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto 1fr; /* l'observation remplit le bas */
+    gap: 12px;
+    padding: 15px 20px;
+}
+
+.entete {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.date-jour {
+    margin: 0;
+    align-self: center;
+}
+
+.haut,
+.observation {
+    grid-column: 1 / -1;
+}
+
+.haut {
+    display: flex;
+    gap: 12px;
+}
+
+.mesures {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr 1fr auto auto;
+    gap: 10px;
+    padding: 12px;
+    border: 2px solid #333;
+}
+
+.mesures h2,
+.mesures button,
+.message {
+    grid-column: 1 / -1;
+}
+
+.carte {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 20px;
+    border: 2px solid #333;
+    text-align: center;
+}
+
+.nourrissage,
+.observation {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px;
+    border: 2px solid #333;
+}
+
+.nourrissage {
+    width: 250px;
+}
+
+.observation textarea {
+    flex: 1;
+    min-height: 50px;
+}
+
+.message {
+    margin: 0;
+}
+
+.burger {
+    display: none;
+}
+
+:focus-visible {
+    outline: 4px solid #1a5fb4;
+    outline-offset: 2px;
+}
+
+/* Téléphone */
+@media (max-width: 700px) {
+    body {
+        display: block;
+        padding: 15px;
+    }
+
+    .burger {
+        display: block;
+        width: auto;
+        font-size: 24px;
+        background: white;
+    }
+
+    .menu {
+        display: none;
+        width: 100%;
+        border: none;
+        padding: 10px 0;
+    }
+
+    .menu.ouvert {
+        display: flex;
+    }
+
+    main {
+        display: flex;
+        flex-direction: column;
+        padding: 10px 0;
+    }
+
+    .entete {
+        flex-wrap: wrap;
+    }
+
+    .haut {
+        flex-direction: column;
+    }
+
+    .nourrissage {
+        width: 100%;
+    }
+}
+
+.menu p {
+    margin: 0;
+}
+
+.menu p::before {
+    /* photo de profil ronde */
+    content: "";
+    display: block;
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 5px;
+    border: 2px solid #333;
+    border-radius: 50%;
+    background: url("/curseur-poisson.png") center / 60px no-repeat;
+}
+
+/* Bouton réglages */
+.menu .reglages { font-size: 32px; background: white; border-radius: 0; }
+
+/* Mode sombre : tout devient foncé avec le texte blanc */
+body.sombre,
+body.sombre .menu *,
+body.sombre main * {
+    background: #1f2a37;
+    color: white;
+}
+
+/* Les exceptions : boutons verts, page actuelle et messages */
+body.sombre button[type="submit"] { 
+    background: #1b6e2c;
+ }
+body.sombre .menu a[aria-current="page"] { 
+    background: #1c5d8c; 
+}
+body.sombre .message:not(:empty) { 
+    background: white; 
+}
+
+/* Haut plus grand, observation plus petite (ordinateur) */
+@media (min-width: 701px) {
+    body { font-size: 18px; }                    /* texte plus grand */
+    main { grid-template-rows: auto 1fr auto; }  /* le haut prend la place libre */
+    main input { padding: 14px; }                /* champs plus hauts */
+    .observation textarea { flex: none; height: 110px; }
+}
+/*Lina*/

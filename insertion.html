@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <!--Stop white flash on load-->
+  <script>
+  if (localStorage.getItem('aquaDarkMode') === '1') {
+    document.documentElement.classList.add('dark-preload');
+  }
+</script>
+    <link rel="stylesheet" href="insertion.css">
+    <title>Insertion des données - Aqua</title>
+    <link rel="icon" href="/public/bleu-solo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  
+</head>
+
+<!-- TOP BAR -->
+  <header class="top-bar">
+    <div class="brand">
+      <img class="logo-brand" src="/public/logo-pixel.png" alt="Logo" />
+      <span>AQUARIUM DASHBOARD</span>
+    </div>
+    <div class="date-box" id="currentDate">Date : 09/10/26</div>
+  </header>
+
+  <!-- MAIN GRID -->
+  <main class="app-grid">
+
+    <!-- LEFT SIDEBAR (same as dashboard) -->
+    <aside class="sidebar">
+      <div class="profile-card pixel-box" title="Profil & Inscription">
+        <div class="avatar-circle">
+          <svg width="64" height="64" viewBox="0 0 16 16" shape-rendering="crispEdges">
+            <rect x="8" y="3" width="5" height="5" fill="#36a9e1"/>
+            <rect x="7" y="5" width="7" height="5" fill="#36a9e1"/>
+            <rect x="3" y="5" width="4" height="5" fill="#1b7fa8"/>
+            <rect x="1" y="3" width="2" height="4" fill="#1b7fa8"/>
+            <rect x="1" y="8" width="2" height="4" fill="#1b7fa8"/>
+            <rect x="11" y="6" width="1" height="1" fill="#1b1b1b"/>
+            <rect x="5" y="4" width="4" height="1" fill="#f9ad6b"/>
+          </svg>
+        </div>
+        <div style="font-size: 16px; font-weight: bold;" id="profileDisplayName">utilisateur</div>
+        <div style="font-size: 13px; color: var(--muted);">Mode profil / Inscription</div>
+      </div>
+
+      <button class="aquarium-selector" onclick="location.href='choixAquarium.html'">
+        <span id="aquariumName">Aquarium 1</span>
+        <span>▸</span>
+      </button>
+
+      <button class="pixel-btn nav-btn active">
+        <span class="pixel-icon icon-pen"></span> Insertion des données
+      </button>
+
+      <button class="pixel-btn nav-btn" onclick="location.href='dashboard.html'">
+        <span class="pixel-icon icon-chart"></span> Tableau de bord
+      </button>
+
+      <button class="pixel-btn nav-btn" onclick="location.href='#'">
+        <span class="pixel-icon icon-list"></span> Suivi et organisation
+      </button>
+
+      <button class="pixel-btn nav-btn" onclick="openSettingsModal()">
+        <span class="pixel-icon icon-gear"></span> Paramètres système
+      </button>
+    </aside>
+
+    <!-- CENTER CONTENT: INSERTION FORMS -->
+    <section class="center-col">
+      <div class="pixel-box" style="padding: 16px;">
+        <div class="dashboard-header">
+          <h1 class="dashboard-title">INSERTION DES DONNÉES</h1>
+          <span class="date-jour" id="insertionDate"></span>
+        </div>
+
+        <div class="haut">
+          <!-- MESURES -->
+          <form class="mesures pixel-box" style="margin-top: 14px;">
+            <div class="panel-title">
+              <span>Mesures de l'eau</span>
+              <span class="pixel-icon icon-bolt"></span>
+            </div>
+
+            <div class="carte">
+              <label for="ph">pH</label>
+              <input type="number" id="ph" name="ph" min="0" max="14" step="0.1">
+            </div>
+            <div class="carte">
+              <label for="kh">KH (°dKH)</label>
+              <input type="number" id="kh" name="kh" min="0" step="0.1">
+            </div>
+            <div class="carte">
+              <label for="no2">NO₂⁻ (mg/L)</label>
+              <input type="number" id="no2" name="no2" min="0" step="0.01">
+            </div>
+            <div class="carte">
+              <label for="no3">NO₃⁻ (mg/L)</label>
+              <input type="number" id="no3" name="no3" min="0" step="0.1">
+            </div>
+
+            <button type="submit">Rentrer les données</button>
+            <p class="message" aria-live="polite"></p>
+          </form>
+
+          <!-- NOURRISSAGE -->
+          <form class="nourrissage pixel-box" style="margin-top: 14px;">
+            <div class="panel-title">
+              <span>Nourrissage</span>
+              <span class="pixel-icon icon-pin"></span>
+            </div>
+
+            <div class="carte">
+              <label for="date">Date</label>
+              <input type="date" id="date" name="date" required>
+            </div>
+
+            <div class="carte">
+              <label>
+                <input type="checkbox" name="nourri"> Aquarium nourri aujourd'hui ?
+              </label>
+            </div>
+
+            <div class="carte">
+              <label for="type">Type de nourriture</label>
+              <input type="text" id="type" name="type" placeholder="ex : Sara">
+            </div>
+
+            <div class="carte">
+              <label for="quantite">Quantité</label>
+              <input type="text" id="quantite" name="quantite" placeholder="ex : une CàS">
+            </div>
+
+            <button type="submit">Rentrer</button>
+            <p class="message" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <!-- OBSERVATION -->
+        <form class="observation pixel-box" style="margin-top: 14px;">
+          <div class="panel-title">
+            <span>Observation</span>
+            <span class="pixel-icon icon-search"></span>
+          </div>
+          <label for="observation">Observation</label>
+          <textarea id="observation" name="observation" rows="5" required
+            placeholder="ex : Sara danio renio est mort"></textarea>
+          <button type="submit">Enregistrer</button>
+          <p class="message" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SETTINGS MODAL (same as dashboard) -->
+  <div class="modal-overlay" id="settingsModal">
+    <div class="modal-box pixel-box">
+      <div class="panel-title">
+        <span>Paramètres système</span>
+        <span style="cursor:pointer;" onclick="closeSettingsModal()">✕</span>
+      </div>
+      <div class="modal-content">
+        <div class="setting-row">
+          <span>Compte & Inscription (Profil)</span>
+          <button class="pixel-btn" style="padding: 3px 8px; font-size: 16px;">▸</button>
+        </div>
+        <div class="setting-row">
+          <span>Mode nuit</span>
+          <div class="pixel-switch" id="darkModeSwitch" onclick="toggleDarkMode()"></div>
+        </div>
+        <div class="setting-row">
+          <span>Conditions d'utilisateur</span>
+          <span style="font-size: 16px; color: var(--muted);">Usage scolaire</span>
+        </div>
+        <div class="setting-row">
+          <span>Droits d'auteur</span>
+          <span style="font-size: 16px; color: var(--muted);">Binôme / Planning</span>
+        </div>
+        <button class="pixel-btn" onclick="closeSettingsModal()" style="justify-content: center; margin-top: 4px;">
+          Fermer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="insertion.js"></script>
+</body>
+</html>
+
+<!-- Lina -->
