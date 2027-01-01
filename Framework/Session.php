@@ -10,7 +10,7 @@ class Session
     {
 
         if (session_status() === PHP_SESSION_NONE) {
-            session_start();
+            session_start(); // Permet de lancer une session et donc que PHP retienne les sessions
         }
     }
 

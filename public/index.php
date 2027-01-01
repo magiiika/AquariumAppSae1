@@ -9,7 +9,6 @@ use Framework\Request;
 
 define ("ROOT_PATH", dirname(__DIR__));
 
-
 spl_autoload_register(function (string $class_name) {
     $file = str_replace("App/", "", str_replace("\\", "/", $class_name)) . ".php";
     if (file_exists(ROOT_PATH. "/src/" . $file)) {

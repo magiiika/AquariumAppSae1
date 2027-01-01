@@ -41,24 +41,24 @@ class Dispatcher
         return $middleware_handler->handle($request);
     }
 
-    private function getControllerObject(string $controller): object {
+    private function getControllerObject(string $controller): object
+    { // Permet à tous les contrôleurs d'avoir une vue, une réponse (deuxième partie de l'URL) et d'avoir une session pour que tous les contrôleurs en aient une et que notre code fonctionne.
 
         $controller_object = $this->container->get($controller);
         $controller_object->setViewer($this->container->get(MVCTemplateViewer::class));
         $controller_object->setResponse($this->container->get(Response::class));
+        $controller_object->setSession($this->container->get(Session::class));
 
         return $controller_object;
-
     }
 
     private function getMiddlewareHandler(
-        array $params, 
+        array $params,
         ControllerRequestHandler $controller_handler
-    ): MiddlewareRequestHandler
-    {
+    ): MiddlewareRequestHandler {
         $middleware = $this->getMiddleware($params);
 
-        array_walk($middleware, function(&$value) {
+        array_walk($middleware, function (&$value) {
             $value = $this->container->get($this->middleware_classes[$value]);
         });
 

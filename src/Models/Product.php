@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types=1); // Declare, namespace et use identiques au framework. Strict_types pour s'assurer que nos variables soient bien déclarées et correspondent à leur type.
 
 namespace App\Models;
 
